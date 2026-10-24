@@ -7,14 +7,21 @@ HANDOFF_DOCUMENTATION.md
 *.pem
 *.key
 id_*
+*.tar.gz
+*.sql
+backups/
+database/
 
 # ============================================================
 # Internal SEO Audits, Crawl Runs & Artifacts
 # ============================================================
 runs/
+scratch/
 BEYONDSEO-*
 SEO_*
 SHAJRA_INFO_*
+GOOGLE_TRENDS_*
+CHANGELOG.md
 *.html
 *.pdf
 submit-indexnow.*
