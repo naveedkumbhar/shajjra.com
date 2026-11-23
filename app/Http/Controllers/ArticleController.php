@@ -674,43 +674,6 @@ class ArticleController extends Controller
                     ['name' => 'Family Tree PDF Templates', 'route' => 'family-tree-template', 'id' => null],
                 ]
             ],
-            'shajra-attaria-and-qadria-silsila-explained' => [
-                'slug' => 'shajra-attaria-and-qadria-silsila-explained',
-                'title' => 'Shajra Attaria & Silsila Qadria Razvia Explained (شجرہ عطاریہ)',
-                'excerpt' => 'Complete guide to Shajra Attaria (شجرہ عطاریہ) & Silsila Qadria Razvia. Trace the spiritual chain back to Ghaus-e-Azam, shajra meaning, and free PDF guidance.',
-                'author' => 'Syed Jawad Ali Zaidi',
-                'author_role' => 'Hereditary Genealogist & Custodian',
-                'category' => 'Sufi Genealogy',
-                'published_at' => '2026-09-26',
-                'read_time' => '8 min read',
-                'content' => [
-                    'When students of Islamic mysticism explore the profound <strong>shajra meaning</strong>, they discover that Islamic civilization recognizes two parallel lineages: physical biological descent (Shajra Nasab) and spiritual initiatic transmission (Shajra Tariqat). Among the most revered spiritual lineages across Pakistan, India, and the global diaspora are <strong>shajra e qadria</strong>, <strong>shajra e razviya</strong>, and <strong>shajra attariya</strong>—collectively venerated and recited as <strong>shajra sharif</strong> (شجرہ شریف). Millions of spiritual disciples frequently search for <strong>shajra shareef pdf</strong> booklets to perform daily manajat and remember their chain of spiritual masters.',
-                    'The fountainhead of the Qadiri Silsila is Hazrat Sheikh Mohiuddin Abdul Qadir Jilani (حضور غوث الاعظم رضی اللہ عنہ, 1077–1166 CE), whose maternal and paternal lineage flows directly to Hazrat Imam Hasan (a.s) and Hazrat Imam Hussain (a.s). From Hazrat Sheikh Abdul Qadir Jilani, the spiritual chain connects through twenty-two earlier links directly to Ameer-Ul-Momineen Hazrat Imam Ali ibn Abi Talib (a.s) and the Holy Prophet Muhammad (صلی اللہ علیہ وآلہ وسلم).',
-                    'In the nineteenth and twentieth centuries, the Qadiri tradition in South Asia was revitalized through the scholarly and spiritual leadership of Ala Hazrat Imam Ahmed Raza Khan Barelvi (رحمتہ اللہ علیہ), establishing the famed <strong>shajra e razviya</strong> (Silsila Qadria Razawiyya). Decades later, Mawlana Muhammad Ilyas Attar Qadri (Ameer-e-Ahl-e-Sunnat, founder of Dawat-e-Islami) received spiritual authorization (Khilafah), leading to the widespread compilation of <strong>shajra attariya</strong> recited daily by millions of mureeds worldwide.',
-                    'شجرہ قادریہ عطاریہ کا تاریخی تسلسل: "سلسلہ قادریہ عطاریہ دراصل حضور غوث پاک رضی اللہ عنہ کے روحانی فیض کا تسلسل ہے۔ اس شجرہ مبارکہ میں طالبِ حق کو اپنے شیخِ طریقت کے وسیلے سے رسولِ کریم صلی اللہ علیہ وآلہ وسلم اور مولائے کائنات حضرت علی المرتضیٰ کرم اللہ وجہہ الکریم سے منسلک کیا جاتا ہے۔ شجرہ عطاریہ کا مقصد اخلاق کی درستی، سنتِ نبوی کا اتباع اور قلبی بیداری ہے۔"',
-                    'In digital genealogy, understanding the exact names, dates, and historical sequence of both biological ancestors (Shajra Nasab) and spiritual teachers (Shajra Tariqat) is vital. While Shajra Attaria is recited for spiritual nourishment and Tazkiyah (purification of the soul), archival platforms like Shajjra.com safeguard the biological lineages of family branches who trace their ancestral heritage to the same blessed forebears.',
-                    'Explore the historical records, ancestral resting places, and generations documented in the Shajjra archive to gain a complete, verified understanding of Islamic genealogy in South Asia.'
-                ],
-                'faqs' => [
-                    [
-                        'q' => 'What is Shajra Attaria (شجرہ عطاریہ)?',
-                        'a' => 'Shajra Attaria is the spiritual lineage chart (Silsila) of the Qadria Razawiyya Attaria order associated with Mawlana Ilyas Attar Qadri (Dawat-e-Islami), tracing back through Ala Hazrat, Ghaus-e-Azam, and Imam Ali (a.s) to Prophet Muhammad (PBUH).'
-                    ],
-                    [
-                        'q' => 'Who is the founder of Silsila Qadria?',
-                        'a' => 'Silsila Qadria was founded by Hazrat Sheikh Abdul Qadir Jilani (Ghaus-e-Azam, r.a) in Baghdad during the 11th–12th century CE.'
-                    ],
-                    [
-                        'q' => 'Where can I search my biological Syed family tree?',
-                        'a' => 'You can search your Syed lineage and biological Shajra Nasab directly on Shajjra.com, which archives 45 generations originating from Hazrat Imam Ali (a.s).'
-                    ]
-                ],
-                'related_ancestors' => [
-                    ['name' => 'Ameer-Ul-Momineen Hazrat Imam Ali (a.s)', 'route' => 'users.show', 'id' => 'e30dd88e-f75a-422c-b32e-f6f44e85ea05-ameer-ul-momineen-hazrat-imam-ali-as'],
-                    ['name' => 'Explore 45-Generation Family Tree', 'route' => 'users.tree', 'id' => 'e30dd88e-f75a-422c-b32e-f6f44e85ea05-ameer-ul-momineen-hazrat-imam-ali-as'],
-                    ['name' => 'What is Shajra Nasab? Complete Guide', 'route' => 'articles.show', 'id' => 'what-is-shajra-nasab-complete-guide-urdu-english'],
-                ]
-            ],
             'shajra-nasab-hazrat-muhammad-and-hazrat-imam-ali' => [
                 'slug' => 'shajra-nasab-hazrat-muhammad-and-hazrat-imam-ali',
                 'title' => 'Family Tree of Hazrat Imam Ali (A.S): Sons, Daughters, Wives & Lineage Guide',
