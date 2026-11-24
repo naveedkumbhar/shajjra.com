@@ -36,19 +36,84 @@
 @section('content')
 <style>
 .memorial-hero {
-    background: radial-gradient(circle at 50% 0%, #0d2e24 0%, #081d17 45%, #051410 100%);
-    border: 2px solid rgba(212, 175, 55, 0.45);
-    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(6, 78, 59, 0.35);
+    background: radial-gradient(circle at 50% 0%, #0d2e24 0%, #081d17 45%, #051410 100%) !important;
+    border: 2px solid rgba(212, 175, 55, 0.45) !important;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(6, 78, 59, 0.35) !important;
 }
 .memorial-card-item {
-    background: linear-gradient(180deg, #0b241c 0%, #071712 100%);
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-    transition: all 0.25s ease;
+    background: linear-gradient(180deg, #0b241c 0%, #071712 100%) !important;
+    border: 1px solid rgba(212, 175, 55, 0.3) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+    transition: all 0.25s ease !important;
 }
 .memorial-card-item:hover {
-    border-color: rgba(212, 175, 55, 0.7);
-    transform: translateY(-2px);
+    border-color: rgba(212, 175, 55, 0.7) !important;
+    transform: translateY(-2px) !important;
+}
+.guide-btn-primary {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    border-radius: 9999px !important;
+    background: linear-gradient(135deg, #f5d676 0%, #d4af37 50%, #f5d676 100%) !important;
+    color: #071914 !important;
+    padding: 10px 20px !important;
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 4px 18px rgba(212, 175, 55, 0.6) !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+}
+.guide-btn-primary:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 24px rgba(245, 214, 118, 0.9) !important;
+    background: #ffffff !important;
+    color: #071914 !important;
+}
+.guide-btn-secondary {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    border-radius: 9999px !important;
+    background: #0f3529 !important;
+    color: #a7f3d0 !important;
+    padding: 10px 18px !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    border: 1.5px solid rgba(212, 175, 55, 0.45) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+}
+.guide-btn-secondary:hover {
+    transform: translateY(-2px) !important;
+    border-color: #f5d676 !important;
+    color: #ffffff !important;
+    background: #174d3c !important;
+}
+.search-btn-gold {
+    background: linear-gradient(135deg, #f5d676 0%, #d4af37 100%) !important;
+    color: #071914 !important;
+    font-weight: 700 !important;
+    border: 1px solid #ffffff !important;
+    box-shadow: 0 2px 10px rgba(212, 175, 55, 0.4) !important;
+    transition: all 0.2s ease !important;
+}
+.search-btn-gold:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 15px rgba(245, 214, 118, 0.7) !important;
+}
+.card-dedicate-btn {
+    background: #0f3529 !important;
+    color: #a7f3d0 !important;
+    border: 1px solid rgba(212, 175, 55, 0.4) !important;
+    transition: all 0.2s ease !important;
+}
+.card-dedicate-btn:hover {
+    background: #d4af37 !important;
+    color: #071914 !important;
+    border-color: #ffffff !important;
 }
 </style>
 <main class="min-h-screen bg-navy-950 py-10 text-ivory-50 sm:py-16">
@@ -80,15 +145,15 @@
                 {{-- Quick Guide & Resting Places Banner --}}
                 <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
                     <a href="{{ route('articles.show', 'isal-e-sawab-ka-tarika-fatiha-durood-dua-for-deceased') }}"
-                       class="inline-flex items-center gap-2 rounded-full bg-amber-400 px-5 py-2 text-xs sm:text-sm font-bold text-navy-950 shadow-md hover:bg-amber-300 transition">
+                       class="guide-btn-primary">
                         <span>📖 Read Isal-e-Sawab Guide</span>
                     </a>
                     <a href="{{ route('resting-places.list') }}"
-                       class="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-950/60 px-5 py-2 text-xs sm:text-sm font-medium text-emerald-200 hover:bg-emerald-900 transition">
+                       class="guide-btn-secondary">
                         <span>📍 Resting Places Directory</span>
                     </a>
                     <a href="{{ route('tasbeeh.index') }}"
-                       class="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-950/60 px-5 py-2 text-xs sm:text-sm font-medium text-emerald-200 hover:bg-emerald-900 transition">
+                       class="guide-btn-secondary">
                         <span>📿 Digital Tasbeeh Counter</span>
                     </a>
                 </div>
@@ -114,7 +179,7 @@
                 </div>
 
                 <button type="submit"
-                        class="w-full sm:w-auto rounded-xl bg-gold-500 px-6 py-2.5 text-xs sm:text-sm font-bold text-navy-950 hover:bg-gold-400 transition cursor-pointer">
+                        class="w-full sm:w-auto rounded-xl search-btn-gold px-6 py-2.5 text-xs sm:text-sm font-bold cursor-pointer">
                     Search Memorials
                 </button>
 
@@ -182,12 +247,12 @@
 
                             <div class="mt-5 pt-3 border-t border-emerald-500/15 flex items-center justify-between gap-2">
                                 <a href="{{ route('users.show', $ancestor) }}#living-memorial-card-{{ $ancestor->id }}"
-                                   class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 text-xs font-medium text-emerald-200 hover:bg-emerald-500 hover:text-navy-950 transition">
+                                   class="inline-flex items-center gap-1.5 rounded-full card-dedicate-btn px-3.5 py-1.5 text-xs font-semibold">
                                     <span>🌸 Dedicate Recitation</span>
                                 </a>
 
                                 <a href="{{ route('users.show', $ancestor) }}"
-                                   class="text-xs text-amber-300/80 hover:text-amber-200 transition">
+                                   class="text-xs font-medium text-amber-300 hover:text-white transition">
                                     View Profile &rarr;
                                 </a>
                             </div>
