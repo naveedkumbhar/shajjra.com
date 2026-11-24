@@ -20,34 +20,34 @@
 
 <style>
 .memorial-card-container {
-    background: radial-gradient(circle at 50% 0%, #0d2e24 0%, #081d17 45%, #051410 100%);
-    border: 2px solid rgba(212, 175, 55, 0.55);
-    box-shadow: 0 12px 36px -5px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(6, 78, 59, 0.35);
-    border-radius: 1.5rem;
-    position: relative;
-    overflow: hidden;
+    background: radial-gradient(circle at 50% 0%, #0d2e24 0%, #081d17 45%, #051410 100%) !important;
+    border: 2px solid rgba(212, 175, 55, 0.55) !important;
+    box-shadow: 0 12px 36px -5px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(6, 78, 59, 0.35) !important;
+    border-radius: 1.5rem !important;
+    position: relative !important;
+    overflow: hidden !important;
 }
 .memorial-tile {
-    background: rgba(10, 36, 28, 0.85);
-    border: 1.5px solid rgba(212, 175, 55, 0.35);
-    border-radius: 1rem;
-    padding: 1.25rem 0.75rem;
-    text-align: center;
-    transition: all 0.25s ease;
+    background: rgba(10, 36, 28, 0.85) !important;
+    border: 1.5px solid rgba(212, 175, 55, 0.35) !important;
+    border-radius: 1rem !important;
+    padding: 1.25rem 0.75rem !important;
+    text-align: center !important;
+    transition: all 0.25s ease !important;
 }
 .memorial-tile:hover {
-    border-color: #f5d676;
-    background: rgba(16, 54, 42, 0.95);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    border-color: #f5d676 !important;
+    background: rgba(16, 54, 42, 0.95) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4) !important;
 }
 .memorial-pill-btn {
     background: #0f3529 !important;
-    border: 2px solid #d4af37 !important;
+    border: 1.5px solid #d4af37 !important;
     color: #ffffff !important;
     border-radius: 9999px !important;
-    padding: 10px 16px !important;
-    font-size: 14px !important;
+    padding: 10px 14px !important;
+    font-size: 13.5px !important;
     font-weight: 700 !important;
     cursor: pointer !important;
     transition: all 0.2s ease !important;
@@ -73,7 +73,7 @@
     right: 0;
     bottom: 0;
     z-index: 99999;
-    background: rgba(4, 12, 22, 0.88);
+    background: rgba(3, 10, 18, 0.88);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     align-items: center;
@@ -82,23 +82,23 @@
 }
 .memorial-confirm-button {
     width: 100% !important;
-    padding: 16px 24px !important;
+    padding: 15px 20px !important;
     border-radius: 9999px !important;
     background: linear-gradient(135deg, #f5d676 0%, #d4a62a 50%, #f5d676 100%) !important;
     color: #0a1730 !important;
-    font-size: 16px !important;
+    font-size: 15px !important;
     font-weight: 800 !important;
     border: 2px solid #ffffff !important;
-    box-shadow: 0 6px 24px rgba(212, 166, 42, 0.75) !important;
+    box-shadow: 0 4px 22px rgba(212, 166, 42, 0.75) !important;
     cursor: pointer !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 10px !important;
+    gap: 8px !important;
     transition: all 0.2s ease !important;
 }
 .memorial-confirm-button:hover {
-    transform: scale(1.02) !important;
+    transform: scale(1.015) !important;
     box-shadow: 0 8px 30px rgba(245, 214, 118, 0.9) !important;
 }
 </style>
@@ -222,6 +222,16 @@
         </div>
     </div>
 
+    {{-- Personal Recitation Counter Badge (Tasbeeh-like persistence) --}}
+    <div id="personal-tribute-badge-{{ $user->id }}"
+         style="display: none;"
+         class="mt-4 text-center">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-950/90 border border-amber-400/40 px-4 py-1.5 text-xs font-semibold text-amber-200 shadow-inner">
+            <span>🤲</span>
+            <span id="personal-tribute-text-{{ $user->id }}">Your recitations for this ancestor: 0</span>
+        </span>
+    </div>
+
     {{-- Dedicate a recitation Section (Mockup Image 0 Match) --}}
     <div class="mt-8 max-w-2xl mx-auto">
         <h5 class="text-sm font-serif font-bold text-amber-200 mb-3 text-center sm:text-left flex items-center gap-2">
@@ -288,17 +298,16 @@
 
 {{-- Recitation Reader Modal: GUARANTEED display:none and centered dialog --}}
 <div id="memorial-reader-modal" class="memorial-modal-overlay" style="display: none;">
-    <div style="position: relative; width: 100%; max-width: 620px; border-radius: 24px; border: 2.5px solid #d4af37; background: #071914; padding: 24px; color: #f7eed8; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95); max-height: 90vh; display: flex; flex-direction: column;">
-        {{-- Close button --}}
-        <button type="button" onclick="closeMemorialReader()"
-                style="position: absolute; top: 16px; right: 16px; color: #a7f3d0; background: rgba(6, 78, 59, 0.6); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 9999px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer;"
-                aria-label="Close dialog">
-            <svg style="width: 20px; height: 20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+    <div style="position: relative; width: 92%; max-width: 580px; max-height: 88vh; border-radius: 20px; border: 2px solid #d4af37; background: #071914; color: #f7eed8; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95); display: flex; flex-direction: column; overflow: hidden;">
+        {{-- Fixed Header --}}
+        <div style="flex-shrink: 0; padding: 18px 20px 14px; border-bottom: 1px solid rgba(212, 175, 55, 0.25); text-align: center; position: relative;">
+            <button type="button" onclick="closeMemorialReader()"
+                    style="position: absolute; top: 14px; right: 14px; color: #a7f3d0; background: rgba(6, 78, 59, 0.6); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 9999px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer;"
+                    aria-label="Close dialog">
+                <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
 
-        {{-- Header --}}
-        <div style="text-align: center; padding-bottom: 12px; border-bottom: 1px solid rgba(212, 175, 55, 0.25);">
-            <span style="font-size: 32px; display: inline-block;">📖</span>
+            <span style="font-size: 28px; display: inline-block;">📖</span>
             <h3 id="reader-modal-title" style="font-family: 'Amiri', serif; font-size: 22px; font-weight: 700; color: #fde68a; margin: 4px 0 0 0;">
                 Surah Al-Fatiha
             </h3>
@@ -308,45 +317,40 @@
         </div>
 
         {{-- Scrollable Text Area --}}
-        <div style="overflow-y: auto; max-height: 48vh; margin: 16px 0; padding-right: 8px;">
+        <div style="flex: 1 1 auto; overflow-y: auto; padding: 16px 20px; -webkit-overflow-scrolling: touch;">
             {{-- Arabic Text with Tashkeel --}}
             <div id="reader-arabic-box"
-                 style="border-radius: 16px; border: 1.5px solid rgba(212, 175, 55, 0.45); background: rgba(10, 38, 30, 0.9); padding: 18px; text-align: center; font-family: 'Amiri', 'Traditional Arabic', serif; font-size: 22px; line-height: 2.2; color: #fef3c7; user-select: text;"
+                 style="border-radius: 14px; border: 1.5px solid rgba(212, 175, 55, 0.4); background: rgba(10, 38, 30, 0.9); padding: 18px 14px; text-align: center; font-family: 'Amiri', 'Traditional Arabic', serif; font-size: 22px; line-height: 2.2; color: #fef3c7; user-select: text;"
                  dir="rtl">
             </div>
 
             {{-- Urdu Translation --}}
-            <div style="margin-top: 12px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.25); background: #0c2820; padding: 14px; text-align: right; font-family: 'Noto Nastaliq Urdu', serif; font-size: 13px; line-height: 1.8; color: #d1fae5;"
+            <div style="margin-top: 12px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.25); background: #0c2820; padding: 12px 14px; text-align: right; font-family: 'Noto Nastaliq Urdu', serif; font-size: 13px; line-height: 1.8; color: #d1fae5;"
                  dir="rtl">
                 <p style="font-weight: 700; color: #fde68a; margin: 0 0 4px 0;">اردو ترجمہ:</p>
                 <div id="reader-urdu-translation"></div>
             </div>
 
             {{-- English Translation --}}
-            <div style="margin-top: 12px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.25); background: #0c2820; padding: 14px; text-align: left; font-family: Georgia, serif; font-size: 13px; line-height: 1.6; color: #e2e8f0;">
+            <div style="margin-top: 12px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.25); background: #0c2820; padding: 12px 14px; text-align: left; font-family: Georgia, serif; font-size: 13px; line-height: 1.6; color: #e2e8f0;">
                 <p style="font-weight: 700; color: #fde68a; margin: 0 0 4px 0;">English Meaning:</p>
                 <div id="reader-english-translation"></div>
             </div>
         </div>
 
-        {{-- Feedback Alert banner --}}
-        <div id="reader-success-banner" style="display: none; padding: 12px; border-radius: 12px; background: rgba(5, 150, 105, 0.4); border: 1.5px solid #34d399; color: #fef08a; text-align: center; font-size: 13px; font-weight: 700; margin-bottom: 12px;">
-            ✅ الحمد لله! آپ کی تلاوت کا ایصالِ ثواب کامیابی کے ساتھ درج کر دیا گیا ہے۔
-        </div>
-
-        {{-- Glowing Bright Gold Action Button (High Contrast, Guaranteed Visible) --}}
-        <div style="padding-top: 12px; border-top: 1px solid rgba(212, 175, 55, 0.25); display: flex; flex-direction: column; gap: 8px;">
+        {{-- Sticky Footer: ALWAYS VISIBLE AT BOTTOM ON ALL SCREENS --}}
+        <div style="flex-shrink: 0; padding: 14px 20px 16px; border-top: 1px solid rgba(212, 175, 55, 0.25); background: #071914; display: flex; flex-direction: column; gap: 8px;">
             <button type="button"
                     id="reader-confirm-btn"
                     onclick="confirmRecitationCompletion()"
                     class="memorial-confirm-button">
-                <span style="font-size: 20px;">🤲</span>
-                <span>تلاوت مکمل • Record Recitation (ایصالِ ثواب پیش کریں)</span>
+                <span style="font-size: 20px;">✓</span>
+                <span>I have completed this recitation • ایصالِ ثواب پیش کریں</span>
             </button>
 
             <button type="button" onclick="closeMemorialReader()"
-                    style="background: transparent; border: none; color: #a7f3d0; font-size: 13px; padding: 8px; cursor: pointer; text-decoration: underline;">
-                Close Window
+                    style="background: transparent; border: none; color: #a7f3d0; font-size: 13px; padding: 4px; cursor: pointer; text-decoration: underline; text-align: center;">
+                بند کریں (Close Window)
             </button>
         </div>
     </div>
@@ -373,17 +377,13 @@ function openMemorialReader(type, ancestorId, ancestorName) {
     document.getElementById('reader-urdu-translation').textContent = data.translation_ur;
     document.getElementById('reader-english-translation').textContent = data.translation_en;
 
-    const banner = document.getElementById('reader-success-banner');
-    banner.style.display = 'none';
-
     const btn = document.getElementById('reader-confirm-btn');
     btn.disabled = false;
     btn.style.background = 'linear-gradient(135deg, #f5d676 0%, #d4a62a 50%, #f5d676 100%)';
     btn.style.color = '#0a1730';
     btn.style.borderColor = '#ffffff';
-    btn.style.opacity = '1';
     btn.style.cursor = 'pointer';
-    btn.innerHTML = '<span style="font-size: 20px;">🤲</span><span>تلاوت مکمل • Record Recitation (ایصالِ ثواب پیش کریں)</span>';
+    btn.innerHTML = '<span style="font-size: 20px;">✓</span><span>I have completed this recitation • ایصالِ ثواب پیش کریں</span>';
 
     const modal = document.getElementById('memorial-reader-modal');
     modal.style.display = 'flex';
@@ -392,6 +392,114 @@ function openMemorialReader(type, ancestorId, ancestorName) {
 function closeMemorialReader() {
     const modal = document.getElementById('memorial-reader-modal');
     modal.style.display = 'none';
+}
+
+function getDomStats(ancestorId) {
+    const stats = { total: 0 };
+    const types = ['durood', 'fatiha', 'yaseen', 'dua'];
+    types.forEach(function(t) {
+        const el = document.getElementById('counter-' + t + '-' + ancestorId);
+        stats[t] = el ? (parseInt(el.textContent.replace(/,/g, ''), 10) || 0) : 0;
+        stats.total += stats[t];
+    });
+    return stats;
+}
+
+function applyMemorialStats(stats, ancestorId) {
+    if (!stats) return;
+    const types = ['durood', 'fatiha', 'yaseen', 'dua'];
+    types.forEach(function(t) {
+        if (stats[t] !== undefined) {
+            const tile = document.getElementById('counter-' + t + '-' + ancestorId);
+            if (tile) {
+                tile.textContent = Number(stats[t]).toLocaleString();
+            }
+        }
+    });
+    if (stats.total !== undefined) {
+        const sidebar = document.getElementById('sidebar-prayer-count-' + ancestorId);
+        if (sidebar) {
+            sidebar.textContent = Number(stats.total).toLocaleString();
+        }
+    }
+}
+
+function updatePersonalBadge(ancestorId) {
+    try {
+        const myKey = 'shajjra_my_tributes_' + ancestorId;
+        const myData = JSON.parse(localStorage.getItem(myKey) || '{}');
+        const badge = document.getElementById('personal-tribute-badge-' + ancestorId);
+        const text = document.getElementById('personal-tribute-text-' + ancestorId);
+        if (badge && text && (myData.total || 0) > 0) {
+            text.textContent = 'Your recitations for this ancestor: ' + myData.total.toLocaleString();
+            badge.style.display = 'block';
+        }
+    } catch(e) {}
+}
+
+function loadLocalMemorialStats() {
+    try {
+        const ancestorId = window.currentAncestorId;
+        const key = 'shajjra_memorial_' + ancestorId;
+        const saved = JSON.parse(localStorage.getItem(key) || 'null');
+        const dom = getDomStats(ancestorId);
+
+        if (saved) {
+            // Take the max of saved vs dom so we never lose optimistic increments
+            const merged = {
+                durood: Math.max(saved.durood || 0, dom.durood || 0),
+                fatiha: Math.max(saved.fatiha || 0, dom.fatiha || 0),
+                yaseen: Math.max(saved.yaseen || 0, dom.yaseen || 0),
+                dua: Math.max(saved.dua || 0, dom.dua || 0)
+            };
+            merged.total = merged.durood + merged.fatiha + merged.yaseen + merged.dua;
+            applyMemorialStats(merged, ancestorId);
+            localStorage.setItem(key, JSON.stringify(merged));
+        } else {
+            localStorage.setItem(key, JSON.stringify(dom));
+        }
+        updatePersonalBadge(ancestorId);
+    } catch(e) {}
+}
+
+function fetchFreshMemorialStats() {
+    if (!window.currentAncestorId) return;
+    const ancestorId = window.currentAncestorId;
+    fetch('{{ url("api/ancestors") }}/' + ancestorId + '/tributes', {
+        cache: 'no-store',
+        headers: { 'Accept': 'application/json' }
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data.success && data.stats) {
+            const key = 'shajjra_memorial_' + ancestorId;
+            const saved = JSON.parse(localStorage.getItem(key) || '{}');
+            const merged = {
+                durood: Math.max(saved.durood || 0, data.stats.durood || 0),
+                fatiha: Math.max(saved.fatiha || 0, data.stats.fatiha || 0),
+                yaseen: Math.max(saved.yaseen || 0, data.stats.yaseen || 0),
+                dua: Math.max(saved.dua || 0, data.stats.dua || 0)
+            };
+            merged.total = merged.durood + merged.fatiha + merged.yaseen + merged.dua;
+            applyMemorialStats(merged, ancestorId);
+            try {
+                localStorage.setItem(key, JSON.stringify(merged));
+            } catch(e) {}
+            updatePersonalBadge(ancestorId);
+        }
+    })
+    .catch(function() {});
+}
+
+// Auto-hydrate on page load & refresh
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+        loadLocalMemorialStats();
+        fetchFreshMemorialStats();
+    });
+} else {
+    loadLocalMemorialStats();
+    fetchFreshMemorialStats();
 }
 
 function confirmRecitationCompletion() {
@@ -404,31 +512,61 @@ function confirmRecitationCompletion() {
     const type = window.currentActiveRecitation;
     const ancestorId = window.currentAncestorId;
 
-    // Optimistically bump tile
-    const tile = document.getElementById('counter-' + type + '-' + ancestorId);
-    if (tile) {
-        let cur = parseInt((tile.textContent || '0').replace(/,/g, ''), 10) || 0;
-        tile.textContent = (cur + 1).toLocaleString();
-    }
+    // 1. Calculate optimistic new counts
+    const key = 'shajjra_memorial_' + ancestorId;
+    let local = {};
+    try {
+        local = JSON.parse(localStorage.getItem(key) || '{}');
+    } catch(e) {}
+    const dom = getDomStats(ancestorId);
 
-    // Optimistically bump sidebar badge
-    const sidebarBadge = document.getElementById('sidebar-prayer-count-' + ancestorId);
-    if (sidebarBadge) {
-        let curSide = parseInt((sidebarBadge.textContent || '0').replace(/,/g, ''), 10) || 0;
-        sidebarBadge.textContent = (curSide + 1).toLocaleString();
-    }
+    const stats = {
+        durood: Math.max(local.durood || 0, dom.durood || 0),
+        fatiha: Math.max(local.fatiha || 0, dom.fatiha || 0),
+        yaseen: Math.max(local.yaseen || 0, dom.yaseen || 0),
+        dua: Math.max(local.dua || 0, dom.dua || 0)
+    };
+    stats[type] = (stats[type] || 0) + 1;
+    stats.total = stats.durood + stats.fatiha + stats.yaseen + stats.dua;
 
+    // 2. Immediately update DOM (badge & tiles)
+    applyMemorialStats(stats, ancestorId);
+
+    // 3. Immediately save to localStorage (Tasbeeh style persistence)
+    try {
+        localStorage.setItem(key, JSON.stringify(stats));
+
+        // Save personal counter
+        const myKey = 'shajjra_my_tributes_' + ancestorId;
+        const myStats = JSON.parse(localStorage.getItem(myKey) || '{}');
+        myStats[type] = (myStats[type] || 0) + 1;
+        myStats.total = (myStats.total || 0) + 1;
+        localStorage.setItem(myKey, JSON.stringify(myStats));
+        updatePersonalBadge(ancestorId);
+    } catch(e) {}
+
+    // 4. Update button to success state immediately
     const btn = document.getElementById('reader-confirm-btn');
     btn.disabled = true;
-    btn.style.background = 'linear-gradient(135deg, #34d399 0%, #059669 100%)';
+    btn.style.background = 'linear-gradient(135deg, #10b981 0%, #047857 100%)';
     btn.style.color = '#ffffff';
-    btn.style.borderColor = '#6ee7b7';
-    btn.innerHTML = '<span style="font-size: 20px;">✅</span><span>الحمد لله! آپ کی تلاوت کا ایصالِ ثواب درج ہو چکا ہے</span>';
+    btn.style.borderColor = '#a7f3d0';
+    btn.innerHTML = '<span style="font-size: 20px;">✅</span><span>الحمد لله! ایصالِ ثواب درج ہو گیا (Recorded)</span>';
 
-    const banner = document.getElementById('reader-success-banner');
-    banner.style.display = 'block';
+    // 5. Visual pulse animation on the incremented tile
+    const tile = document.getElementById('counter-' + type + '-' + ancestorId);
+    if (tile && tile.parentElement) {
+        tile.parentElement.style.transform = 'scale(1.06)';
+        tile.parentElement.style.borderColor = '#f5d676';
+        tile.parentElement.style.boxShadow = '0 0 20px rgba(245, 214, 118, 0.6)';
+        setTimeout(function() {
+            tile.parentElement.style.transform = '';
+            tile.parentElement.style.borderColor = '';
+            tile.parentElement.style.boxShadow = '';
+        }, 1200);
+    }
 
-    // Generate unique idempotency key
+    // 6. Send atomic API request
     const idempotencyKey = 'rec_' + ancestorId + '_' + type + '_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9);
     const csrfToken = document.querySelector('meta[name="csrf-token"]') ? document.querySelector('meta[name="csrf-token"]').getAttribute('content') : '';
 
@@ -445,18 +583,29 @@ function confirmRecitationCompletion() {
             idempotency_key: idempotencyKey
         })
     })
-    .then(res => res.json())
-    .then(data => {
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
         if (data.success && data.stats) {
-            if (tile && data.stats[type] !== undefined) {
-                tile.textContent = Number(data.stats[type]).toLocaleString();
-            }
-            if (sidebarBadge && data.stats.total !== undefined) {
-                sidebarBadge.textContent = Number(data.stats.total).toLocaleString();
-            }
+            const saved = JSON.parse(localStorage.getItem(key) || '{}');
+            const merged = {
+                durood: Math.max(saved.durood || 0, data.stats.durood || 0),
+                fatiha: Math.max(saved.fatiha || 0, data.stats.fatiha || 0),
+                yaseen: Math.max(saved.yaseen || 0, data.stats.yaseen || 0),
+                dua: Math.max(saved.dua || 0, data.stats.dua || 0)
+            };
+            merged.total = merged.durood + merged.fatiha + merged.yaseen + merged.dua;
+            applyMemorialStats(merged, ancestorId);
+            try {
+                localStorage.setItem(key, JSON.stringify(merged));
+            } catch(e) {}
         }
     })
-    .catch(() => {});
+    .catch(function() {});
+
+    // Auto close modal after 1.4s
+    setTimeout(function() {
+        closeMemorialReader();
+    }, 1400);
 }
 
 function copyMemorialLink() {

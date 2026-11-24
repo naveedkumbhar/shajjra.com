@@ -61,7 +61,7 @@ class MemorialController extends Controller
             'ancestor_id' => $user->id,
             'name'        => $user->name,
             'stats'       => $stats,
-        ]);
+        ])->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
     }
 
     /**
@@ -165,7 +165,7 @@ class MemorialController extends Controller
             'quantity'        => $qty,
             'stats'           => $stats,
             'message'         => 'جزاک اللہ خیراً۔ آپ کا ایصالِ ثواب ریکارڈ کر لیا گیا ہے۔',
-        ]);
+        ])->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
     }
 
     /**
