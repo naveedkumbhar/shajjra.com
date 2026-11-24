@@ -34,11 +34,28 @@
 @endsection
 
 @section('content')
+<style>
+.memorial-hero {
+    background: radial-gradient(circle at 50% 0%, #0d2e24 0%, #081d17 45%, #051410 100%);
+    border: 2px solid rgba(212, 175, 55, 0.45);
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(6, 78, 59, 0.35);
+}
+.memorial-card-item {
+    background: linear-gradient(180deg, #0b241c 0%, #071712 100%);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    transition: all 0.25s ease;
+}
+.memorial-card-item:hover {
+    border-color: rgba(212, 175, 55, 0.7);
+    transform: translateY(-2px);
+}
+</style>
 <main class="min-h-screen bg-navy-950 py-10 text-ivory-50 sm:py-16">
     <div class="container-page max-w-6xl mx-auto px-4">
 
         {{-- Hero Header --}}
-        <div class="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-b from-[#0e2c22] via-[#091f18] to-[#061510] p-8 sm:p-12 text-center shadow-2xl">
+        <div class="relative overflow-hidden rounded-3xl memorial-hero p-8 sm:p-12 text-center shadow-2xl">
             <div class="pointer-events-none absolute inset-0 opacity-5"
                  style="background-image: radial-gradient(#d4af37 1px, transparent 1px); background-size: 24px 24px;"></div>
 
@@ -130,7 +147,7 @@
                                 $lifespan = 'd. ' . \Carbon\Carbon::parse($ancestor->dod)->format('Y');
                             }
                         @endphp
-                        <div class="rounded-2xl border border-emerald-500/20 bg-gradient-to-b from-[#0b241c] to-[#071712] p-5 transition-all duration-300 hover:border-amber-400/40 hover:-translate-y-1 shadow-lg flex flex-col justify-between">
+                        <div class="rounded-2xl memorial-card-item p-5 flex flex-col justify-between">
                             <div>
                                 <div class="flex items-start justify-between gap-2">
                                     <div>

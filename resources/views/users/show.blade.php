@@ -289,6 +289,9 @@
         <div class="lg:col-span-8 space-y-6">
             @include('users.partials.modern-lineage-summary')
             @include('users.partials.modern-certificate-card')
+            @if (\App\Services\AncestorMemorialService::isEligible($user))
+                @include('users.partials.memorial-card', ['user' => $user])
+            @endif
             @include('users.partials.modern-parent-spouse')
             @include('users.partials.modern-childs')
             @include('users.partials.modern-siblings')

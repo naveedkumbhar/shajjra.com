@@ -36,15 +36,15 @@
                     $ancestorPrayers = \Illuminate\Support\Facades\DB::table('spiritual_counters')->where('counter_key', $ancestorPrayerKey)->value('counter_value') ?? 0;
                 @endphp
                 <div class="mt-4 flex flex-col items-center">
-                    <button type="button" onclick="openMemorialReader('fatiha', '{{ $user->id }}', '{{ addslashes($user->name) }}')"
-                            id="isal-sawab-btn-{{ $user->id }}"
-                            class="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-500 hover:text-navy-950 dark:text-emerald-300 dark:hover:text-navy-950 transition shadow-sm cursor-pointer group">
+                    <a href="#living-memorial-card-{{ $user->id }}"
+                       id="isal-sawab-btn-{{ $user->id }}"
+                       class="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-500 hover:text-navy-950 dark:text-emerald-300 dark:hover:text-navy-950 transition shadow-sm cursor-pointer group">
                         <span class="text-sm group-hover:scale-125 transition-transform">🌸</span>
-                        <span>ایصالِ ثواب (Send Fatiha / Durood)</span>
-                        <span class="rounded-full bg-emerald-500/30 px-2 py-0.5 font-bold text-[11px] text-navy-950 dark:text-ivory-100 group-hover:bg-navy-950 group-hover:text-emerald-300" id="prayer-count-{{ $user->id }}">
+                        <span>ایصالِ ثواب (Living Memorial)</span>
+                        <span class="rounded-full bg-emerald-500/30 px-2 py-0.5 font-bold text-[11px] text-navy-950 dark:text-ivory-100 group-hover:bg-navy-950 group-hover:text-emerald-300" id="sidebar-prayer-count-{{ $user->id }}">
                             {{ number_format($ancestorPrayers) }}
                         </span>
-                    </button>
+                    </a>
                 </div>
             @endif
         </div>
@@ -111,11 +111,6 @@
         </p>
     </div>
 </div>
-
-{{-- Living Memorials Suite (Image 0 Mockup Implementation) --}}
-@if (\App\Services\AncestorMemorialService::isEligible($user))
-    @include('users.partials.memorial-card', ['user' => $user])
-@endif
 
 <script>
 function sendIsalESawab(userId, name) {
