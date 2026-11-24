@@ -88,6 +88,13 @@ Route::redirect('cookies-policy', '/cookie-policy', 301);
 Route::redirect('editorial', '/editorial-policy', 301);
 Route::redirect('editorial-guidelines', '/editorial-policy', 301);
 Route::redirect('articles/isal-e-sawab-complete-guide-fatiha-durood-dua-for-deceased', '/articles/isal-e-sawab-ka-tarika-fatiha-durood-dua-for-deceased', 301);
+Route::redirect('articles/what-is-shajra-nasab-definition-and-significance', '/articles/what-is-shajra-nasab-complete-guide-urdu-english', 301);
+Route::redirect('articles/shajra-check-online-nadra-and-family-record', '/articles/how-to-check-shajra-nasab-online-in-pakistan', 301);
+Route::redirect('articles/shajra-check-online-nadra-and-family-records', '/articles/how-to-check-shajra-nasab-online-in-pakistan', 301);
+Route::redirect('articles/syed-subcastes-clans-and-lineage-guide', '/articles/syed-subcastes-clans-complete-lineage-guide', 301);
+Route::redirect('articles/shajra-attaria-complete-guide-and-pdf', '/articles/shajra-attaria-silsila-qadria-pdf-download', 301);
+Route::redirect('articles/syeda-murtazai-begum-life-lineage-and-family-history', '/articles/murtazai-begum-biography-and-family-lineage', 301);
+Route::redirect('articles/naqvi-syed-family-tree-lineage-and-history', '/articles/naqvi-syed-caste-history-family-tree-and-branches', 301);
 
 /**
  * Live counters & Living Memorials: never cached (fresh stats + per-session CSRF token).
