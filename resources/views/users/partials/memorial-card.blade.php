@@ -21,46 +21,49 @@
 <style>
 .memorial-card-container {
     background: radial-gradient(circle at 50% 0%, #0d2e24 0%, #081d17 45%, #051410 100%);
-    border: 2px solid rgba(212, 175, 55, 0.45);
-    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(6, 78, 59, 0.35);
+    border: 2px solid rgba(212, 175, 55, 0.55);
+    box-shadow: 0 12px 36px -5px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(6, 78, 59, 0.35);
     border-radius: 1.5rem;
     position: relative;
     overflow: hidden;
 }
 .memorial-tile {
-    background: rgba(10, 36, 28, 0.75);
-    border: 1px solid rgba(212, 175, 55, 0.25);
+    background: rgba(10, 36, 28, 0.85);
+    border: 1.5px solid rgba(212, 175, 55, 0.35);
     border-radius: 1rem;
-    padding: 1.1rem 0.75rem;
+    padding: 1.25rem 0.75rem;
     text-align: center;
     transition: all 0.25s ease;
 }
 .memorial-tile:hover {
-    border-color: rgba(212, 175, 55, 0.65);
-    background: rgba(16, 54, 42, 0.85);
+    border-color: #f5d676;
+    background: rgba(16, 54, 42, 0.95);
     transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
 }
 .memorial-pill-btn {
-    background: rgba(7, 28, 22, 0.85);
-    border: 1px solid rgba(212, 175, 55, 0.4);
-    color: #f7eed8;
-    border-radius: 9999px;
-    padding: 0.65rem 1rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    background: #0f3529 !important;
+    border: 2px solid #d4af37 !important;
+    color: #ffffff !important;
+    border-radius: 9999px !important;
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+    text-decoration: none !important;
 }
 .memorial-pill-btn:hover {
-    border-color: #f5d676;
-    background: linear-gradient(135deg, rgba(212, 175, 55, 0.3) 0%, rgba(5, 150, 105, 0.4) 100%);
-    color: #ffffff;
-    transform: translateY(-1px);
+    background: #d4af37 !important;
+    color: #071914 !important;
+    border-color: #ffffff !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6) !important;
 }
 .memorial-modal-overlay {
     display: none;
@@ -70,12 +73,33 @@
     right: 0;
     bottom: 0;
     z-index: 99999;
-    background: rgba(5, 14, 26, 0.85);
+    background: rgba(4, 12, 22, 0.88);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     align-items: center;
     justify-content: center;
     padding: 1rem;
+}
+.memorial-confirm-button {
+    width: 100% !important;
+    padding: 16px 24px !important;
+    border-radius: 9999px !important;
+    background: linear-gradient(135deg, #f5d676 0%, #d4a62a 50%, #f5d676 100%) !important;
+    color: #0a1730 !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 6px 24px rgba(212, 166, 42, 0.75) !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    transition: all 0.2s ease !important;
+}
+.memorial-confirm-button:hover {
+    transform: scale(1.02) !important;
+    box-shadow: 0 8px 30px rgba(245, 214, 118, 0.9) !important;
 }
 </style>
 
@@ -85,13 +109,13 @@
 
     {{-- Decorative Islamic Arches / Dome Header (Mockup Image 0) --}}
     <div class="relative mx-auto flex flex-col items-center justify-center text-center">
-        <svg class="h-16 w-36 text-amber-300/70" viewBox="0 0 120 60" fill="none">
+        <svg class="h-16 w-36 text-amber-300" viewBox="0 0 120 60" fill="none">
             <!-- Left pointed arch -->
             <path d="M12 58 V 32 C 12 20, 28 14, 28 14 C 28 14, 44 20, 44 32 V 58" stroke="rgba(212,175,55,0.45)" stroke-width="1.4" stroke-linecap="round"/>
             <!-- Right pointed arch -->
             <path d="M76 58 V 32 C 76 20, 92 14, 92 14 C 92 14, 108 20, 108 32 V 58" stroke="rgba(212,175,55,0.45)" stroke-width="1.4" stroke-linecap="round"/>
             <!-- Central grand mihrab dome arch -->
-            <path d="M38 58 V 30 C 38 16, 60 4, 60 2 C 60 4, 82 16, 82 30 V 58" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M38 58 V 30 C 38 16, 60 4, 60 2 C 60 4, 82 16, 82 30 V 58" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
             <!-- Star inside circle medallion -->
             <circle cx="60" cy="22" r="8" stroke="#d4af37" stroke-width="1.2" fill="rgba(8, 29, 23, 0.8)"/>
             <polygon points="60,16 62,20 66,21 63,24 64,28 60,26 56,28 57,24 54,21 58,20" fill="#f5d676"/>
@@ -123,7 +147,7 @@
         </p>
 
         {{-- Arabic Prayer Callout --}}
-        <div class="mt-4 w-full max-w-lg rounded-2xl border border-amber-500/25 bg-emerald-950/60 px-5 py-3.5 text-center shadow-inner">
+        <div class="mt-4 w-full max-w-lg rounded-2xl border border-amber-500/35 bg-emerald-950/70 px-5 py-3.5 text-center shadow-inner">
             <p class="font-serif text-xl sm:text-2xl font-bold text-amber-100 leading-relaxed" dir="rtl" style="font-family: 'Amiri', serif;">
                 {{ $identity['arabic_prayer'] }}
             </p>
@@ -202,34 +226,34 @@
     <div class="mt-8 max-w-2xl mx-auto">
         <h5 class="text-sm font-serif font-bold text-amber-200 mb-3 text-center sm:text-left flex items-center gap-2">
             <span>🤲</span>
-            <span>Dedicate a recitation</span>
+            <span>Dedicate a recitation (ایصالِ ثواب پیش کریں)</span>
         </h5>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
             <button type="button"
                     onclick="openMemorialReader('fatiha', '{{ $user->id }}', '{{ addslashes($user->name) }}')"
                     class="memorial-pill-btn">
-                <span>Al-Fatiha</span>
+                <span>📖 Al-Fatiha</span>
                 <span class="text-[11px] text-amber-300 font-serif" dir="rtl">فاتحہ</span>
             </button>
 
             <button type="button"
                     onclick="openMemorialReader('durood', '{{ $user->id }}', '{{ addslashes($user->name) }}')"
                     class="memorial-pill-btn">
-                <span>Durood Sharif</span>
+                <span>📿 Durood Sharif</span>
                 <span class="text-[11px] text-amber-300 font-serif" dir="rtl">درود</span>
             </button>
 
             <button type="button"
                     onclick="openMemorialReader('yaseen', '{{ $user->id }}', '{{ addslashes($user->name) }}')"
                     class="memorial-pill-btn">
-                <span>Surah Yaseen</span>
+                <span>📜 Surah Yaseen</span>
                 <span class="text-[11px] text-amber-300 font-serif" dir="rtl">یٰس</span>
             </button>
 
             <button type="button"
                     onclick="openMemorialReader('dua', '{{ $user->id }}', '{{ addslashes($user->name) }}')"
                     class="memorial-pill-btn">
-                <span>Make Dua</span>
+                <span>🤲 Make Dua</span>
                 <span class="text-[11px] text-amber-300 font-serif" dir="rtl">دعا</span>
             </button>
         </div>
@@ -262,67 +286,67 @@
     </div>
 </section>
 
-{{-- Recitation Reader Modal: GUARANTEED display:none by default --}}
+{{-- Recitation Reader Modal: GUARANTEED display:none and centered dialog --}}
 <div id="memorial-reader-modal" class="memorial-modal-overlay" style="display: none;">
-    <div class="relative w-full max-w-lg rounded-3xl border-2 border-amber-400/50 bg-[#071914] p-6 text-ivory-50 shadow-2xl max-h-[92vh] flex flex-col"
-         style="box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);">
+    <div style="position: relative; width: 100%; max-width: 620px; border-radius: 24px; border: 2.5px solid #d4af37; background: #071914; padding: 24px; color: #f7eed8; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95); max-height: 90vh; display: flex; flex-direction: column;">
         {{-- Close button --}}
         <button type="button" onclick="closeMemorialReader()"
-                class="absolute top-4 right-4 text-emerald-300 hover:text-amber-200 p-1.5 rounded-full bg-emerald-950/80 hover:bg-emerald-900 transition"
+                style="position: absolute; top: 16px; right: 16px; color: #a7f3d0; background: rgba(6, 78, 59, 0.6); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 9999px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer;"
                 aria-label="Close dialog">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            <svg style="width: 20px; height: 20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
 
         {{-- Header --}}
-        <div class="text-center pb-3 border-b border-emerald-500/20">
-            <span class="inline-block text-3xl mb-1">📖</span>
-            <h3 id="reader-modal-title" class="font-serif text-xl sm:text-2xl font-bold text-amber-200">
+        <div style="text-align: center; padding-bottom: 12px; border-bottom: 1px solid rgba(212, 175, 55, 0.25);">
+            <span style="font-size: 32px; display: inline-block;">📖</span>
+            <h3 id="reader-modal-title" style="font-family: 'Amiri', serif; font-size: 22px; font-weight: 700; color: #fde68a; margin: 4px 0 0 0;">
                 Surah Al-Fatiha
             </h3>
-            <p id="reader-ancestor-display" class="text-xs font-serif text-emerald-200/80 mt-0.5">
+            <p id="reader-ancestor-display" style="font-size: 13px; color: #a7f3d0; margin: 4px 0 0 0;">
                 Dedicated for: {{ $user->name }}
             </p>
         </div>
 
         {{-- Scrollable Text Area --}}
-        <div class="my-4 overflow-y-auto pr-1 flex-1 space-y-4">
+        <div style="overflow-y: auto; max-height: 48vh; margin: 16px 0; padding-right: 8px;">
             {{-- Arabic Text with Tashkeel --}}
             <div id="reader-arabic-box"
-                 class="rounded-2xl border border-amber-500/40 bg-emerald-950/70 p-5 text-center font-serif text-xl sm:text-2xl leading-loose text-amber-100 select-text"
-                 dir="rtl" style="font-family: 'Amiri', 'Traditional Arabic', serif;">
+                 style="border-radius: 16px; border: 1.5px solid rgba(212, 175, 55, 0.45); background: rgba(10, 38, 30, 0.9); padding: 18px; text-align: center; font-family: 'Amiri', 'Traditional Arabic', serif; font-size: 22px; line-height: 2.2; color: #fef3c7; user-select: text;"
+                 dir="rtl">
             </div>
 
             {{-- Urdu Translation --}}
-            <div class="rounded-xl border border-emerald-500/20 bg-[#0d2a21] p-3.5 text-right font-serif text-xs sm:text-sm leading-relaxed text-emerald-100"
-                 dir="rtl" style="font-family: 'Noto Nastaliq Urdu', serif;">
-                <p class="font-bold text-amber-300 mb-1">اردو ترجمہ:</p>
+            <div style="margin-top: 12px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.25); background: #0c2820; padding: 14px; text-align: right; font-family: 'Noto Nastaliq Urdu', serif; font-size: 13px; line-height: 1.8; color: #d1fae5;"
+                 dir="rtl">
+                <p style="font-weight: 700; color: #fde68a; margin: 0 0 4px 0;">اردو ترجمہ:</p>
                 <div id="reader-urdu-translation"></div>
             </div>
 
             {{-- English Translation --}}
-            <div class="rounded-xl border border-emerald-500/20 bg-[#0d2a21] p-3.5 text-left font-serif text-xs leading-relaxed text-emerald-200/90">
-                <p class="font-bold text-amber-300 mb-1">English Meaning:</p>
+            <div style="margin-top: 12px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.25); background: #0c2820; padding: 14px; text-align: left; font-family: Georgia, serif; font-size: 13px; line-height: 1.6; color: #e2e8f0;">
+                <p style="font-weight: 700; color: #fde68a; margin: 0 0 4px 0;">English Meaning:</p>
                 <div id="reader-english-translation"></div>
             </div>
         </div>
 
         {{-- Feedback Alert banner --}}
-        <div id="reader-success-banner" class="hidden mb-3 p-3 rounded-xl bg-emerald-600/40 border border-emerald-400 text-center text-xs font-bold text-amber-200">
+        <div id="reader-success-banner" style="display: none; padding: 12px; border-radius: 12px; background: rgba(5, 150, 105, 0.4); border: 1.5px solid #34d399; color: #fef08a; text-align: center; font-size: 13px; font-weight: 700; margin-bottom: 12px;">
             ✅ الحمد لله! آپ کی تلاوت کا ایصالِ ثواب کامیابی کے ساتھ درج کر دیا گیا ہے۔
         </div>
 
-        {{-- Action buttons --}}
-        <div class="pt-2 border-t border-emerald-500/20 flex flex-col gap-2">
+        {{-- Glowing Bright Gold Action Button (High Contrast, Guaranteed Visible) --}}
+        <div style="padding-top: 12px; border-top: 1px solid rgba(212, 175, 55, 0.25); display: flex; flex-direction: column; gap: 8px;">
             <button type="button"
                     id="reader-confirm-btn"
                     onclick="confirmRecitationCompletion()"
-                    class="w-full py-3 px-4 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 text-navy-950 font-bold text-sm sm:text-base hover:brightness-110 active:scale-[0.98] transition shadow-lg flex items-center justify-center gap-2 cursor-pointer">
-                <span>✓ I have completed this recitation • ایصالِ ثواب پیش کریں</span>
+                    class="memorial-confirm-button">
+                <span style="font-size: 20px;">🤲</span>
+                <span>تلاوت مکمل • Record Recitation (ایصالِ ثواب پیش کریں)</span>
             </button>
 
             <button type="button" onclick="closeMemorialReader()"
-                    class="w-full py-2 text-xs font-serif text-emerald-300 hover:text-white transition">
-                Close
+                    style="background: transparent; border: none; color: #a7f3d0; font-size: 13px; padding: 8px; cursor: pointer; text-decoration: underline;">
+                Close Window
             </button>
         </div>
     </div>
@@ -350,12 +374,16 @@ function openMemorialReader(type, ancestorId, ancestorName) {
     document.getElementById('reader-english-translation').textContent = data.translation_en;
 
     const banner = document.getElementById('reader-success-banner');
-    banner.classList.add('hidden');
+    banner.style.display = 'none';
 
     const btn = document.getElementById('reader-confirm-btn');
     btn.disabled = false;
-    btn.classList.remove('opacity-50', 'cursor-not-allowed');
-    btn.innerHTML = '<span>✓ I have completed this recitation • ایصالِ ثواب پیش کریں</span>';
+    btn.style.background = 'linear-gradient(135deg, #f5d676 0%, #d4a62a 50%, #f5d676 100%)';
+    btn.style.color = '#0a1730';
+    btn.style.borderColor = '#ffffff';
+    btn.style.opacity = '1';
+    btn.style.cursor = 'pointer';
+    btn.innerHTML = '<span style="font-size: 20px;">🤲</span><span>تلاوت مکمل • Record Recitation (ایصالِ ثواب پیش کریں)</span>';
 
     const modal = document.getElementById('memorial-reader-modal');
     modal.style.display = 'flex';
@@ -375,12 +403,15 @@ function confirmRecitationCompletion() {
 
     const type = window.currentActiveRecitation;
     const ancestorId = window.currentAncestorId;
+
+    // Optimistically bump tile
     const tile = document.getElementById('counter-' + type + '-' + ancestorId);
     if (tile) {
         let cur = parseInt((tile.textContent || '0').replace(/,/g, ''), 10) || 0;
         tile.textContent = (cur + 1).toLocaleString();
     }
 
+    // Optimistically bump sidebar badge
     const sidebarBadge = document.getElementById('sidebar-prayer-count-' + ancestorId);
     if (sidebarBadge) {
         let curSide = parseInt((sidebarBadge.textContent || '0').replace(/,/g, ''), 10) || 0;
@@ -389,8 +420,13 @@ function confirmRecitationCompletion() {
 
     const btn = document.getElementById('reader-confirm-btn');
     btn.disabled = true;
-    btn.classList.add('opacity-50', 'cursor-not-allowed');
-    btn.innerHTML = '<span>⏳ Recording recitation...</span>';
+    btn.style.background = 'linear-gradient(135deg, #34d399 0%, #059669 100%)';
+    btn.style.color = '#ffffff';
+    btn.style.borderColor = '#6ee7b7';
+    btn.innerHTML = '<span style="font-size: 20px;">✅</span><span>الحمد لله! آپ کی تلاوت کا ایصالِ ثواب درج ہو چکا ہے</span>';
+
+    const banner = document.getElementById('reader-success-banner');
+    banner.style.display = 'block';
 
     // Generate unique idempotency key
     const idempotencyKey = 'rec_' + ancestorId + '_' + type + '_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9);
@@ -412,21 +448,15 @@ function confirmRecitationCompletion() {
     .then(res => res.json())
     .then(data => {
         if (data.success && data.stats) {
-            // Update tile with authoritative count
             if (tile && data.stats[type] !== undefined) {
                 tile.textContent = Number(data.stats[type]).toLocaleString();
             }
             if (sidebarBadge && data.stats.total !== undefined) {
                 sidebarBadge.textContent = Number(data.stats.total).toLocaleString();
             }
-
-            document.getElementById('reader-success-banner').classList.remove('hidden');
-            btn.innerHTML = '<span>✓ Alhamdulillah • جزاک اللہ خیراً</span>';
         }
     })
-    .catch(() => {
-        btn.innerHTML = '<span>Recorded locally • جزاک اللہ</span>';
-    });
+    .catch(() => {});
 }
 
 function copyMemorialLink() {

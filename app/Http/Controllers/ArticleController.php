@@ -2428,9 +2428,9 @@ class ArticleController extends Controller
                 ]
             ],
 
-            'isal-e-sawab-complete-guide-fatiha-durood-dua-for-deceased' => [
-                'slug' => 'isal-e-sawab-complete-guide-fatiha-durood-dua-for-deceased',
-                'title' => 'Isal-e-Sawab (ایصالِ ثواب): Complete Guide, Quranic Basis, Fatiha & Prayers for Deceased',
+            'isal-e-sawab-ka-tarika-fatiha-durood-dua-for-deceased' => [
+                'slug' => 'isal-e-sawab-ka-tarika-fatiha-durood-dua-for-deceased',
+                'title' => 'Isal-e-Sawab Ka Tarika (ایصالِ ثواب): Fatiha Ka Tarika, Durood Sharif & Prayers for Deceased Parents in Islam',
                 'excerpt' => 'The definitive Islamic guide to Isal-e-Sawab (ایصالِ ثواب): Quranic evidence, authentic Hadiths, the method of reciting Surah Al-Fatiha, Durood Sharif, and Surah Yaseen for deceased parents and ancestors, visiting graves (Ziyarat al-Quboor), and using Shajjra Living Memorials.',
                 'author' => 'Naveed Ahmed & Research Team',
                 'author_role' => 'Archival Architects & Islamic Heritage Researchers',

@@ -87,6 +87,7 @@ Route::redirect('cookies', '/cookie-policy', 301);
 Route::redirect('cookies-policy', '/cookie-policy', 301);
 Route::redirect('editorial', '/editorial-policy', 301);
 Route::redirect('editorial-guidelines', '/editorial-policy', 301);
+Route::redirect('articles/isal-e-sawab-complete-guide-fatiha-durood-dua-for-deceased', '/articles/isal-e-sawab-ka-tarika-fatiha-durood-dua-for-deceased', 301);
 
 /**
  * Live counters & Living Memorials: never cached (fresh stats + per-session CSRF token).

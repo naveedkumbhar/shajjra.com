@@ -79,7 +79,7 @@
 
                 {{-- Quick Guide & Resting Places Banner --}}
                 <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-                    <a href="{{ route('articles.show', 'isal-e-sawab-complete-guide-fatiha-durood-dua-for-deceased') }}"
+                    <a href="{{ route('articles.show', 'isal-e-sawab-ka-tarika-fatiha-durood-dua-for-deceased') }}"
                        class="inline-flex items-center gap-2 rounded-full bg-amber-400 px-5 py-2 text-xs sm:text-sm font-bold text-navy-950 shadow-md hover:bg-amber-300 transition">
                         <span>📖 Read Isal-e-Sawab Guide</span>
                     </a>
