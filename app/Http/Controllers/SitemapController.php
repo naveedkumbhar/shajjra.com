@@ -63,6 +63,7 @@ class SitemapController extends Controller
             $staticPages = [
                 ['loc' => $baseUrl . '/', 'priority' => '1.0', 'changefreq' => 'daily', 'lastmod' => $now],
                 ['loc' => $baseUrl . '/tasbeeh', 'priority' => '0.9', 'changefreq' => 'daily', 'lastmod' => $now],
+                ['loc' => $baseUrl . '/memorials', 'priority' => '0.9', 'changefreq' => 'daily', 'lastmod' => $now],
                 ['loc' => $baseUrl . '/directory', 'priority' => '0.9', 'changefreq' => 'daily', 'lastmod' => $now],
                 ['loc' => $baseUrl . '/lineage-certificate', 'priority' => '0.9', 'changefreq' => 'weekly', 'lastmod' => $now],
                 ['loc' => $baseUrl . '/shajra-nasab', 'priority' => '0.9', 'changefreq' => 'weekly', 'lastmod' => $now],

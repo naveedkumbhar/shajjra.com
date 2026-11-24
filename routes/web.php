@@ -89,12 +89,17 @@ Route::redirect('editorial', '/editorial-policy', 301);
 Route::redirect('editorial-guidelines', '/editorial-policy', 301);
 
 /**
- * Live counters: never cached (fresh stats + per-session CSRF token).
+ * Live counters & Living Memorials: never cached (fresh stats + per-session CSRF token).
  */
 Route::get('tasbeeh', 'TasbeehController@index')->name('tasbeeh.index');
 Route::post('api/tasbeeh/increment', 'TasbeehController@increment')->name('tasbeeh.increment');
 Route::get('api/tasbeeh/stats', 'TasbeehController@stats')->name('tasbeeh.stats');
 Route::post('api/ancestors/{id}/isal-e-sawab', 'TasbeehController@recordAncestorPrayer')->name('ancestor.isal_e_sawab');
+
+// Pathway 2: Living Memorials & Isal-e-Sawab API
+Route::get('api/ancestors/{id}/tributes', 'MemorialController@getStats')->name('ancestor.tributes.stats');
+Route::post('api/ancestors/{id}/tributes', 'MemorialController@recordTribute')->name('ancestor.tributes.record');
+Route::get('memorials', 'MemorialController@directory')->name('memorials.index');
 
 /**
  * Public Guest-Cacheable Routes (HTTP Caching & Performance)
@@ -152,7 +157,7 @@ Auth::routes();
 
 Route::group(['middleware' => 'auth'], function () {
     Route::get('password/change', 'Auth\ChangePasswordController@show')->name('password.change');
-    Route::post('password/change', 'Auth\ChangePasswordController@update')->name('password.change');
+    Route::post('password/change', 'Auth\ChangePasswordController@update')->name('password.change.update');
 });
 
 Route::get('home', 'HomeController@index')->name('home');
