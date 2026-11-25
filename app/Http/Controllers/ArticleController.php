@@ -1632,6 +1632,7 @@ class ArticleController extends Controller
             'free-online-tasbeeh-counter-digital-tasbih-counter-phone-pc-app' => [
                 'slug' => 'free-online-tasbeeh-counter-digital-tasbih-counter-phone-pc-app',
                 'title' => 'Free Online Tasbeeh Counter for Phone, PC & App (Compared)',
+                'og_image' => 'images/og-tasbeeh-counter-guide.jpg',
                 'excerpt' => 'Looking for a free online tasbeeh counter? Compare online tasbeeh counters, tasbih counter apps, digital rings and beads, learn how to count Tasbih-e-Fatima (33-33-34), and start counting instantly on your phone or PC with no download.',
                 'author' => 'Naveed Ahmed & Syed Jawad Ali Zaidi',
                 'author_role' => 'Platform Architects & Lineage Researchers',
@@ -2522,6 +2523,10 @@ class ArticleController extends Controller
         $articles = self::getArticles();
 
         if (!isset($articles[$slug])) {
+            $cleanedSlug = rtrim($slug, ".,;:!?");
+            if ($cleanedSlug !== $slug && isset($articles[$cleanedSlug])) {
+                return redirect()->route('articles.show', $cleanedSlug, 301);
+            }
             abort(404);
         }
 

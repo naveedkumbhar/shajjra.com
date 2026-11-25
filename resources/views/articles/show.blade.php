@@ -4,6 +4,8 @@
 @section('meta_description', $article['excerpt'])
 @section('canonical', route('articles.show', $article['slug']))
 @section('og_type', 'article')
+@section('og_image', asset($article['og_image'] ?? 'images/og-shajjra-default.jpg'))
+@section('og_image_alt', $article['title'])
 
 @section('pagination_links')
 @if(!empty($prevArticle))
@@ -16,6 +18,7 @@
 
 @section('schema')
 @php
+    $ogImageUrl = asset($article['og_image'] ?? 'images/og-shajjra-default.jpg');
     $articleGraph = [
         [
             '@type' => 'Article',
@@ -24,7 +27,7 @@
             'description' => $article['excerpt'],
             'image' => [
                 '@type' => 'ImageObject',
-                'url' => asset('images/og-shajjra-default.jpg'),
+                'url' => $ogImageUrl,
                 'width' => 1200,
                 'height' => 630,
             ],

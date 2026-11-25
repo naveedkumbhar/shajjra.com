@@ -109,6 +109,9 @@
                             @if ($m['live'])<span class="tasbeeh-cta-live"><i></i>LIVE</span>@endif
                             <span class="tasbeeh-cta-icon" aria-hidden="true">{{ $m['icon'] }}</span>
                             <span class="tasbeeh-cta-text">{{ $item['label'] }}</span>
+                            @if ($item['cta'] === 'tasbeeh')
+                                <span id="nav-tasbeeh-live-count" class="hidden xl:inline-block text-[10px] font-bold bg-[#0a1730]/15 px-1.5 py-0.5 rounded-full tabular-nums" style="display:none;"></span>
+                            @endif
                             <span class="tasbeeh-cta-ar" lang="ur" dir="rtl">{{ $m['ar'] }}</span>
                         </a>
                     @else
@@ -228,3 +231,18 @@
         </div>
     </div>
 </header>
+<script>
+(function() {
+    const el = document.getElementById('nav-tasbeeh-live-count');
+    if (!el || typeof fetch !== 'function') return;
+    fetch('{{ route("tasbeeh.stats") }}', { cache: 'no-store', headers: { 'Accept': 'application/json' } })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(d) {
+            if (!d || typeof d.total_all !== 'number') return;
+            const n = d.total_all;
+            el.textContent = n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
+            el.style.display = '';
+        })
+        .catch(function() {});
+})();
+</script>
