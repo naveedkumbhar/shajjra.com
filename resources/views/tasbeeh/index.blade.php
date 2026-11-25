@@ -388,10 +388,10 @@
             </div>
         </div>
 
-        {{-- Educational & SEO Content Guide --}}
+        {{-- Educational & Bilingual (English + Urdu) SEO Content Guide --}}
         <div class="tasbeeh-info-box mt-12 p-6 shadow-md">
             <h2 class="font-display text-2xl font-bold">
-                The Sacred Significance of Tasbih-e-Fatima (تسبیح فاطمۃ الزہراء)
+                The Sacred Significance of Tasbeeh Fatima (تسبیحِ فاطمہ الزہراء سلام اللہ علیہا)
             </h2>
             <div class="mt-4 space-y-4 font-serif text-sm leading-relaxed text-ivory-200">
                 <p>
@@ -401,17 +401,67 @@
                     "Shall I not teach you something better than what you asked for? When you go to bed, glorify Allah thirty-three times (SubhanAllah), praise Him thirty-three times (Alhamdulillah), and magnify Him thirty-four times (Allahu Akbar). That is better for you than a servant."
                 </blockquote>
                 <p>
-                    Over 1,400 years, this 100-count litany has served as the bedrock of Islamic post-prayer adhkar. Our digital Tasbeeh counter eliminates distraction by automatically sequencing the three phrases: <strong>33 SubhanAllah</strong> &rarr; <strong>33 Alhamdulillah</strong> &rarr; <strong>34 Allahu Akbar</strong>, complete with spoken voice recitation and tactile haptic vibration.
+                    Over 1,400 years, <strong>Tasbeeh Fatima (Tasbih-e-Fatima)</strong> has served as the bedrock of Islamic post-prayer <strong>azkaar</strong> and bedtime <strong>dhikar</strong>. Our free online Tasbeeh counter eliminates distraction by automatically sequencing the 100-count formula: <strong>33 SubhanAllah</strong> &rarr; <strong>33 Alhamdulillah</strong> &rarr; <strong>34 Allahu Akbar</strong>, complete with spoken Arabic audio recitation and tactile haptic vibration.
                 </p>
+
+                {{-- Urdu Section: Tasbeeh Fatima --}}
+                <div dir="rtl" lang="ur" style="margin-top: 16px; padding: 16px 18px; border-radius: 12px; background: rgba(12, 21, 42, 0.85); border: 1px solid rgba(201, 162, 39, 0.3); font-family: 'Noto Nastaliq Urdu', 'Amiri', serif; line-height: 2.1; color: #f1f5f9;">
+                    <h3 style="font-size: 18px; font-weight: 700; color: #fde68a; margin: 0 0 8px 0;">
+                        تسبیحِ فاطمہ (Tasbeeh Fatima) پڑھنے کا مسنون طریقہ اور فضیلت
+                    </h3>
+                    <p style="margin: 0; font-size: 14px; color: #e2e8f0;">
+                        صحیح بخاری اور صحیح مسلم کی متفق علیہ حدیث کے مطابق رسولِ اکرم ﷺ نے حضرت سیدہ فاطمۃ الزہراء سلام اللہ علیہا کو ہر فرض نماز کے بعد اور رات سونے سے پہلے <strong>۳۳ مرتبہ سُبْحَانَ اللّٰہ</strong>، <strong>۳۳ مرتبہ اَلْحَمْدُ لِلّٰہ</strong> اور <strong>۳۴ مرتبہ اَللّٰہُ اَکْبَر</strong> (کل ۱۰۰ دانے) پڑھنے کی تعلیم فرمائی۔ شجرہ کا یہ آن لائن تسبیح کاؤنٹر خودکار طریقے سے تسبیحِ فاطمہ کے تینوں مراحل مکمل کراتا ہے تاکہ آپ پوری توجہ اور خشوع کے ساتھ ذکرِ الٰہی میں مشغول رہ سکیں۔
+                    </p>
+                </div>
             </div>
 
+            {{-- Durood Sharif Section (English + Urdu) --}}
             <h3 class="mt-8 font-display text-xl font-bold text-white">
-                Why Join the Shajjra Global Durood Collective?
+                Durood Sharif &amp; Shajjra Global Salawat Collective (درود شریف اور صلوات)
             </h3>
             <p class="mt-2 font-serif text-sm leading-relaxed text-ivory-200">
-                As the genealogical sanctuary preserving forty-five generations of the Prophet's ﷺ blessed family tree (Ahl al-Bayt), Shajjra unites family researchers worldwide in sending continuous Salawat upon the Holy Prophet ﷺ. The Quran commands in Surah Al-Ahzab (33:56): <em>"Indeed, Allah and His angels confer blessings upon the Prophet. O you who have believed, ask [Allah to confer] blessing upon him and ask [Allah to grant him] peace."</em>
+                As the genealogical sanctuary preserving forty-five generations of the Prophet's ﷺ blessed family tree (Ahl al-Bayt), Shajjra unites family researchers worldwide in sending continuous <strong>Durood Sharif (Salawat)</strong> upon the Holy Prophet ﷺ and his pure household. The Quran commands in Surah Al-Ahzab (33:56): <em>"Indeed, Allah and His angels confer blessings upon the Prophet. O you who have believed, ask [Allah to confer] blessing upon him and ask [Allah to grant him] peace."</em> Every tap in <strong>Durood Mode</strong> joins our real-time global Salawat total while keeping your personal daily count saved locally on your device.
+            </p>
+            <div dir="rtl" lang="ur" style="margin-top: 12px; padding: 14px 18px; border-radius: 12px; background: rgba(12, 21, 42, 0.85); border: 1px solid rgba(201, 162, 39, 0.25); font-family: 'Noto Nastaliq Urdu', 'Amiri', serif; line-height: 2.05; color: #e2e8f0; font-size: 14px;">
+                <strong style="color: #fde68a;">درود شریف (Durood) کی برکتیں:</strong> نبی کریم ﷺ اور آلِ محمد ﷺ پر درود و سلام بھیجنا دعاؤں کی قبولیت، قلبی سکون اور گناہوں کی مغفرت کا بہترین ذریعہ ہے۔ اس پیج پر <strong>Durood Mode</strong> منتخب کر کے آپ دنیا بھر کے مسلمانوں کے اجتماعی درودِ پاک میں اپنا حصہ شامل کر سکتے ہیں۔
+            </div>
+
+            {{-- Free Zikr / Dhikar & Masnoon Azkaar Section --}}
+            <h3 class="mt-8 font-display text-xl font-bold text-white">
+                Free Zikr, Dhikar &amp; Daily Masnoon Azkaar (فری ذکر اور روزمرہ کے مسنون اذکار)
+            </h3>
+            <p class="mt-2 font-serif text-sm leading-relaxed text-ivory-200">
+                Beyond Tasbeeh Fatima and Durood, our <strong>Free Zikr (Free Dhikr)</strong> mode lets you practice essential daily <strong>azkaar</strong> with flexible targets (<strong>33, 100, 500, 1000, or Unlimited &infin;</strong>). Whether you spell it <em>zikr</em>, <em>dhikr</em>, or <em>dhikar</em>, every tap is saved automatically in your browser so your daily streak and lifetime totals stay intact:
             </p>
 
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px;">
+                <div style="padding: 14px; border-radius: 10px; background: #0c152a; border: 1px solid rgba(201, 162, 39, 0.25);">
+                    <div dir="rtl" style="font-family: 'Amiri', serif; font-size: 18px; color: #fde68a; font-weight: 700;">أَسْتَغْفِرُ ٱللَّٰهَ</div>
+                    <div style="font-size: 13px; font-weight: 700; color: #ffffff; margin-top: 4px;">Astaghfirullah (استغفار)</div>
+                    <p style="font-size: 12px; color: #cbd5e1; margin: 4px 0 0 0; line-height: 1.5;">Seeking Allah's forgiveness throughout the day — recommended 100 times daily for peace of heart and barakah.</p>
+                </div>
+                <div style="padding: 14px; border-radius: 10px; background: #0c152a; border: 1px solid rgba(201, 162, 39, 0.25);">
+                    <div dir="rtl" style="font-family: 'Amiri', serif; font-size: 18px; color: #fde68a; font-weight: 700;">لَا إِلَٰهَ إِلَّا ٱللَّٰهُ</div>
+                    <div style="font-size: 13px; font-weight: 700; color: #ffffff; margin-top: 4px;">Kalima Tayyiba (کلمہ طیبہ / تہلیل)</div>
+                    <p style="font-size: 12px; color: #cbd5e1; margin: 4px 0 0 0; line-height: 1.5;">The best remembrance (<em>Afdal al-Dhikr</em>): renewing faith and sincerity in every breath.</p>
+                </div>
+                <div style="padding: 14px; border-radius: 10px; background: #0c152a; border: 1px solid rgba(201, 162, 39, 0.25);">
+                    <div dir="rtl" style="font-family: 'Amiri', serif; font-size: 18px; color: #fde68a; font-weight: 700;">حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ</div>
+                    <div style="font-size: 13px; font-weight: 700; color: #ffffff; margin-top: 4px;">Hasbunallahu Wa Ni'mal Wakeel</div>
+                    <p style="font-size: 12px; color: #cbd5e1; margin: 4px 0 0 0; line-height: 1.5;">Sufficiency and trust in Allah during hardship, anxiety, and important life decisions.</p>
+                </div>
+                <div style="padding: 14px; border-radius: 10px; background: #0c152a; border: 1px solid rgba(201, 162, 39, 0.25);">
+                    <div dir="rtl" style="font-family: 'Amiri', serif; font-size: 18px; color: #fde68a; font-weight: 700;">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِٱللَّٰهِ</div>
+                    <div style="font-size: 13px; font-weight: 700; color: #ffffff; margin-top: 4px;">Hawqala (لا حول ولا قوۃ الا باللہ)</div>
+                    <p style="font-size: 12px; color: #cbd5e1; margin: 4px 0 0 0; line-height: 1.5;">A treasure from the treasures of Paradise (<em>Kanz min Kunuz al-Jannah</em>) for strength and perseverance.</p>
+                </div>
+            </div>
+
+            <div dir="rtl" lang="ur" style="margin-top: 14px; padding: 14px 18px; border-radius: 12px; background: rgba(12, 21, 42, 0.85); border: 1px solid rgba(201, 162, 39, 0.25); font-family: 'Noto Nastaliq Urdu', 'Amiri', serif; line-height: 2.05; color: #e2e8f0; font-size: 14px;">
+                <strong style="color: #fde68a;">فری ذکر (Free Zikr) اور مسنون اذکار (Azkaar):</strong> آپ اوپر موجود <strong>Free Zikr</strong> بٹن سے اپنے پسندیدہ اذکار مثلاً <strong>استغفراللہ</strong>، <strong>کلمہ طیبہ (لا الہ الا اللہ)</strong>، <strong>حسبنا اللہ ونعم الوکیل</strong>، <strong>لا حول ولا قوۃ الا باللہ</strong> اور <strong>آیت الکرسی</strong> کا انتخاب کر کے ۳۳، ۱۰۰، ۵۰۰، ۱۰۰۰ یا لامحدود ہدف کے ساتھ باآسانی تسبیح پڑھ سکتے ہیں۔ آپ کا روزانہ کا ریکارڈ اور اسٹریک خودکار طریقے سے محفوظ رہتا ہے۔
+            </div>
+
+            {{-- Footer Links --}}
             <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(201, 162, 39, 0.2); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px;">
                 <span style="color: #cbd5e1; font-family: sans-serif;">
                     Read the complete master guide with authentic hadiths and benefits:
@@ -423,6 +473,8 @@
             <p style="margin-top: 12px; font-size: 12px; color: #cbd5e1; font-family: sans-serif;">
                 Comparing options?
                 <a href="{{ route('articles.show', 'free-online-tasbeeh-counter-digital-tasbih-counter-phone-pc-app') }}" style="color: #facc15; font-weight: 700; text-decoration: underline;">Online tasbeeh counter vs app vs digital ring &rarr;</a>
+                &nbsp;|&nbsp;
+                <a href="{{ route('memorials.index') }}" style="color: #6ee7b7; font-weight: 700; text-decoration: underline;">Send Isal-e-Sawab for Departed Ancestors &rarr;</a>
             </p>
         </div>
 
