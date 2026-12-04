@@ -2548,46 +2548,46 @@ class ArticleController extends Controller
                     'Explore our companion verification and genealogy resources: <a href="/articles/how-to-check-shajra-nasab-online-in-pakistan" class="text-gold-600 dark:text-gold-300 font-semibold hover:underline">How to Check Shajra Nasab Online in Pakistan (Revenue &amp; Jamabandi Guide)</a>, <a href="/articles/frc-nadra-b-form-id-card-online-check-pakistan" class="text-gold-600 dark:text-gold-300 font-semibold hover:underline">FRC, NADRA B-Form &amp; ID Card Online Check</a>, our <a href="/shajra-nasab" class="text-gold-600 dark:text-gold-300 font-semibold hover:underline">Shajra-e-Nasab Master Archive</a>, and honor departed elders with recitations on <a href="/memorials" class="text-gold-600 dark:text-gold-300 font-semibold hover:underline">Shajjra Living Memorials</a>.',
                     '<div dir="rtl" lang="ur" class="my-6 rounded-xl border border-gold-500/30 bg-gold-50/40 dark:bg-navy-900/70 p-6" style="font-family: \'Noto Nastaliq Urdu\', \'Amiri\', serif; line-height: 2.2;"><h3 class="text-xl font-bold text-gold-700 dark:text-gold-300 mb-3">اردو رہنمائی: نادرا 8009 ایس ایم ایس، پاک آئی ڈی ایپ، ایف آر سی (FRC) اور ب فارم (B-Form) کا مکمل طریقہ</h3><p class="text-sm text-navy-900 dark:text-ivory-100 mb-3">پاکستان میں اپنے خاندان کا سرکاری فیملی ٹری (شجرہ نسب) چیک کرنا اب نہایت آسان اور محفوظ ہے۔ نادرا کی <strong>8009 ایس ایم ایس سروس</strong> کے ذریعے آپ چند سیکنڈ میں تصدیق کر سکتے ہیں کہ آپ کے شناختی کارڈ کے ساتھ کون کون سے افراد رجسٹرڈ ہیں۔ اس کے لیے اپنے نام پر رجسٹرڈ موبائل سم سے اپنا <strong>13 ہندسوں کا شناختی کارڈ نمبر بغیر کسی ڈیش یا اسپیس کے</strong> لکھ کر <strong>8009</strong> پر میسج کریں (یاد رکھیں کہ 8009 پر میسج کے لیے سم میں عام بیلنس ہونا ضروری ہے، مفت ایس ایم ایس بنڈل کام نہیں کرتے)۔</p><p class="text-sm text-navy-900 dark:text-ivory-100 mb-3">نادرا کی جانب سے جوابی میسج میں آپ کے خاندان کے تمام رجسٹرڈ افراد کے نام آ جائیں گے۔ اگر تمام نام درست ہوں تو <strong>2</strong> لکھ کر ریپلائی کریں۔ اگر کسی اجنبی یا غیر متعلقہ شخص کا نام شامل ہو تو فوراً <strong>1</strong> لکھ کر جواب دیں تاکہ نادرا کی مرکزی ہیلپ لائن (<strong>051-2778009</strong>) سے آپ سے رابطہ کر کے غلط اندراج ختم کیا جا سکے۔</p><p class="text-sm text-navy-900 dark:text-ivory-100 mb-3">اگر آپ کو ویزا، پاسپورٹ، بینک یا عدالتی معاملات کے لیے سرکاری <strong>فیملی رجسٹریشن سرٹیفکیٹ (FRC)</strong> درکار ہو تو گوگل پلے اسٹور یا ایپ اسٹور سے آفیشل <strong>PakID ایپ</strong> ڈاؤن لوڈ کریں، موبائل کیمرے سے بایومیٹرک تصدیق مکمل کریں اور گھر بیٹھے <em>By Birth</em> (والدین و بہن بھائی)، <em>By Marriage</em> (شریکِ حیات و بچے) یا <em>By All</em> کیٹیگری میں QR کوڈ والا پی ڈی ایف سرٹیفکیٹ حاصل کریں۔</p><p class="text-sm text-navy-900 dark:text-ivory-100 mb-3">اٹھارہ سال سے کم عمر بچوں کو فیملی ٹری میں شامل کرنے کے لیے یونین کونسل کا کمپیوٹرائزڈ برتھ سرٹیفکیٹ لے کر قریبی نادرا سینٹر سے <strong>ب فارم (CRC)</strong> بنوانا لازمی ہے۔ تاریخی اور کئی پشتوں پر مشتمل خاندانی شجرہ نسب محفوظ کرنے کے لیے <a href="/shajra-nasab" class="underline font-bold">شجرہ ڈاٹ کام</a> کا ڈیجیٹل آرکائیو استعمال کریں۔</p></div>',
                 ],
-                'faqs': [
+                'faqs' => [
                     [
-                        'q': 'How do I check my NADRA family tree by SMS using 8009?',
-                        'a': 'Open your mobile messaging app, type your 13-digit CNIC number strictly without spaces or dashes, and send it to 8009 from the SIM registered in your name. NADRA replies with your linked family members. Reply 2 to confirm or 1 to report an unauthorized entry.'
+                        'q' => 'How do I check my NADRA family tree by SMS using 8009?',
+                        'a' => 'Open your mobile messaging app, type your 13-digit CNIC number strictly without spaces or dashes, and send it to 8009 from the SIM registered in your name. NADRA replies with your linked family members. Reply 2 to confirm or 1 to report an unauthorized entry.'
                     ],
                     [
-                        'q': 'Can I check my Shajra Nasab online by CNIC number for free?',
-                        'a': 'Standard telecom SMS charges apply for 8009 verification (excluded from free SMS bundles). Viewing your Family Composition inside the official PakID app is free, while downloading a stamped official FRC PDF requires paying the standard NADRA processing fee.'
+                        'q' => 'Can I check my Shajra Nasab online by CNIC number for free?',
+                        'a' => 'Standard telecom SMS charges apply for 8009 verification (excluded from free SMS bundles). Viewing your Family Composition inside the official PakID app is free, while downloading a stamped official FRC PDF requires paying the standard NADRA processing fee.'
                     ],
                     [
-                        'q': 'What is the difference between NADRA FRC and B-Form (CRC)?',
-                        'a': 'A B-Form (Child Registration Certificate) registers children under 18 with a permanent 13-digit number, whereas an FRC (Family Registration Certificate) is a consolidated family-tree certificate listing parents and siblings (By Birth), spouse and children (By Marriage), or both (By All).'
+                        'q' => 'What is the difference between NADRA FRC and B-Form (CRC)?',
+                        'a' => 'A B-Form (Child Registration Certificate) registers children under 18 with a permanent 13-digit number, whereas an FRC (Family Registration Certificate) is a consolidated family-tree certificate listing parents and siblings (By Birth), spouse and children (By Marriage), or both (By All).'
                     ],
                     [
-                        'q': 'What should I do if an unknown person appears in my 8009 SMS reply?',
-                        'a': 'Reply immediately with the digit 1 to the 8009 SMS. NADRA flags your family tree and a verification officer calls you from 051-2778009 to initiate delinking and investigation.'
+                        'q' => 'What should I do if an unknown person appears in my 8009 SMS reply?',
+                        'a' => 'Reply immediately with the digit 1 to the 8009 SMS. NADRA flags your family tree and a verification officer calls you from 051-2778009 to initiate delinking and investigation.'
                     ],
                     [
-                        'q': 'Why am I not receiving a reply from NADRA 8009?',
-                        'a': 'The three most common causes are: zero regular prepaid balance (free SMS bundles do not cover 8009), sending from a SIM not registered against your own CNIC, or typing hyphens/spaces inside the 13-digit CNIC number.'
+                        'q' => 'Why am I not receiving a reply from NADRA 8009?',
+                        'a' => 'The three most common causes are: zero regular prepaid balance (free SMS bundles do not cover 8009), sending from a SIM not registered against your own CNIC, or typing hyphens/spaces inside the 13-digit CNIC number.'
                     ],
                     [
-                        'q': 'How can overseas Pakistanis check their NADRA family tree?',
-                        'a': 'Overseas Pakistanis holding a NICOP or POC can download the official Pak Identity (PakID) app globally, complete smartphone camera biometric verification, inspect their Family Composition, and download a QR-verified FRC PDF online.'
+                        'q' => 'How can overseas Pakistanis check their NADRA family tree?',
+                        'a' => 'Overseas Pakistanis holding a NICOP or POC can download the official Pak Identity (PakID) app globally, complete smartphone camera biometric verification, inspect their Family Composition, and download a QR-verified FRC PDF online.'
                     ],
                     [
-                        'q': 'Can I get an FRC By Marriage if my spouse is not yet updated on my CNIC?',
-                        'a': 'No. For an FRC By Marriage to display your spouse, at least one spouse must first update their marital status in NADRA using a computerized Marriage Registration Certificate (MRC).'
+                        'q' => 'Can I get an FRC By Marriage if my spouse is not yet updated on my CNIC?',
+                        'a' => 'No. For an FRC By Marriage to display your spouse, at least one spouse must first update their marital status in NADRA using a computerized Marriage Registration Certificate (MRC).'
                     ],
                     [
-                        'q': 'Do deceased parents appear on a NADRA FRC?',
-                        'a': 'Yes, provided they held a NADRA CNIC or their record was properly linked via a Union Council computerized Death Certificate. Marking a parent deceased preserves the parent-child family tree link.'
+                        'q' => 'Do deceased parents appear on a NADRA FRC?',
+                        'a' => 'Yes, provided they held a NADRA CNIC or their record was properly linked via a Union Council computerized Death Certificate. Marking a parent deceased preserves the parent-child family tree link.'
                     ],
                     [
-                        'q': 'How long does it take to get a digital FRC through the PakID app?',
-                        'a': 'When all family members already hold valid CNICs/B-Forms and biometrics verify cleanly, digital FRC PDFs are typically issued within minutes to 24 hours inside the PakID app and via email.'
+                        'q' => 'How long does it take to get a digital FRC through the PakID app?',
+                        'a' => 'When all family members already hold valid CNICs/B-Forms and biometrics verify cleanly, digital FRC PDFs are typically issued within minutes to 24 hours inside the PakID app and via email.'
                     ],
                     [
-                        'q': 'Does NADRA 8009 show ancestors from 4 or 5 generations ago?',
-                        'a': 'No. NADRA tracks immediate civil family units (parents, siblings, spouse, and children). To trace multi-generational ancestry across 5 to 45+ generations, combine provincial land revenue (Jamabandi) records with archival genealogy platforms like Shajjra.com.'
+                        'q' => 'Does NADRA 8009 show ancestors from 4 or 5 generations ago?',
+                        'a' => 'No. NADRA tracks immediate civil family units (parents, siblings, spouse, and children). To trace multi-generational ancestry across 5 to 45+ generations, combine provincial land revenue (Jamabandi) records with archival genealogy platforms like Shajjra.com.'
                     ],
                 ]
             ],
@@ -2645,46 +2645,46 @@ class ArticleController extends Controller
                     '<ol class="my-4 space-y-2.5 font-serif text-sm list-decimal list-inside text-navy-800 dark:text-ivory-100"><li><strong>Document Your Living Memory (4–6 Generations):</strong> Interview your eldest living paternal relatives to record full names, honorifics, birth/death years, and the exact ancestral village or <em>mohalla</em> (such as Bhakkar, Rohri, Karari, Zaidpur, Hallaur, or Amroha).</li><li><strong>Gather Primary Family Artifacts:</strong> Photograph old handwritten Shajra scrolls, pre-1947 Nikahnamas, land deeds (<em>Bainama</em>), and ancestral cemetery headstone inscriptions (<em>Katbay</em>).</li><li><strong>Cross-Check Against Classical &amp; Regional Registers:</strong> Compare your 6-generation paternal chain against published regional <em>Tazkirah</em> books and recognized <em>Naqib al-Ashraf</em> genealogical registries.</li><li><strong>Preserve &amp; Cross-Reference Digitally:</strong> Explore our <a href="/articles/syed-subcastes-clans-complete-lineage-guide" class="text-gold-600 dark:text-gold-300 font-semibold hover:underline">Syed Sub-Castes &amp; Clans Master Guide</a>, compare parallel branches in <a href="/articles/naqvi-syed-caste-history-family-tree-and-branches" class="text-gold-600 dark:text-gold-300 font-semibold hover:underline">Naqvi Syed History &amp; Family Tree</a>, follow our guide on <a href="/articles/how-to-digitize-family-manuscripts-preserve-islamic-family-history" class="text-gold-600 dark:text-gold-300 font-semibold hover:underline">Digitizing Family Manuscripts</a>, and search historical profiles in the <a href="/directory" class="text-gold-600 dark:text-gold-300 font-semibold hover:underline">Shajjra Family Directory</a>.</li></ol>',
                     '<div dir="rtl" lang="ur" class="my-6 rounded-xl border border-gold-500/30 bg-gold-50/40 dark:bg-navy-900/70 p-6" style="font-family: \'Noto Nastaliq Urdu\', \'Amiri\', serif; line-height: 2.2;"><h3 class="text-xl font-bold text-gold-700 dark:text-gold-300 mb-3">اردو خلاصہ: رضوی سادات (Rizvi Syed) کا مستند شجرہ نسب، ہجرت اور تاریخی پس منظر</h3><p class="text-sm text-navy-900 dark:text-ivory-100 mb-3"><strong>رضوی (Razavi) سادات</strong> اہلِ بیتِ رسول ﷺ کی ایک معزز اور مستند شاخ ہیں جن کا سلسلہ نسب آٹھویں امام <strong>حضرت امام علی بن موسیٰ الرضا علیہ السلام</strong> (مدفون مشہد، ایران) سے ملتا ہے۔ علمِ انساب کی کلاسیکی کتب (مثلاً عمدۃ الطالب اور الشجرۃ المبارکہ) کے مطابق رضوی سادات کی اکثریت نویں امام <strong>حضرت امام محمد تقی الجواد علیہ السلام</strong> کے فرزند <strong>حضرت موسیٰ مبرقع</strong> (214–296 ہجری، مدفون قم، ایران) کی اولاد سے ہے۔</p><p class="text-sm text-navy-900 dark:text-ivory-100 mb-3">برصغیر پاک و ہند میں رضوی سادات کی آمد مختلف تاریخی ادوار میں ہوئی۔ تیرہویں صدی عیسوی میں سندھ کے تاریخی شہروں <strong>بکھر اور روہڑی</strong> میں سید محمد شاہ مکی اور دیگر مشہدی بزرگوں نے علمی و روحانی مراکز قائم کیے، جنہیں تاریخ میں <em>بکھری رضوی سادات</em> کہا جاتا ہے۔ بعد ازاں سلاطینِ دہلی اور مغلیہ دور میں شمالی ہندوستان کے مشہور علمی قصبوں مثلاً <strong>لکھنؤ، زیدپور، کراری، ہلور، مچھلی شہر، جونپور اور امروہہ</strong> میں رضوی سادات آباد ہوئے۔</p><p class="text-sm text-navy-900 dark:text-ivory-100 mb-3">قیامِ پاکستان (1947ء) کے بعد رضوی سادات کی بڑی تعداد کراچی، حیدرآباد، لاہور، ملتان اور اسلام آباد میں آباد ہوئی، جبکہ آج برطانیہ، امریکہ، کینیڈا اور خلیجی ممالک میں بھی رضوی خاندان نمایاں علمی و سماجی خدمات انجام دے رہے ہیں۔ اپنے خاندانی شجرے کی تصدیق کے لیے بزرگوں کے ہاتھ سے لکھے ہوئے شجرہ نسب، پرانے نکاح ناموں اور قبرستان کے کتبوں کو محفوظ کریں اور <a href="/directory" class="underline font-bold">شجرہ ڈاٹ کام</a> کے ڈیجیٹل آرکائیو سے موازنہ کریں۔</p></div>',
                 ],
-                'faqs': [
+                'faqs' => [
                     [
-                        'q': 'Who is the ancestor of Rizvi Syeds?',
-                        'a': 'Rizvi (Razavi) Syeds trace their patrilineal ancestry to the 8th Imam, Hazrat Imam Ali ibn Musa al-Raza (A.S), primarily through his son Imam Muhammad al-Taqi (A.S) and grandson Hazrat Musa al-Mubarraqa.'
+                        'q' => 'Who is the ancestor of Rizvi Syeds?',
+                        'a' => 'Rizvi (Razavi) Syeds trace their patrilineal ancestry to the 8th Imam, Hazrat Imam Ali ibn Musa al-Raza (A.S), primarily through his son Imam Muhammad al-Taqi (A.S) and grandson Hazrat Musa al-Mubarraqa.'
                     ],
                     [
-                        'q': 'What is the difference between Rizvi and Naqvi Syeds?',
-                        'a': 'Both are Hussaini Syeds descending from Imam Muhammad al-Taqi (9th Imam). Rizvi Syeds descend via his younger son Hazrat Musa al-Mubarraqa (taking the nisba of Imam Ali al-Raza), whereas Naqvi Syeds descend via his elder son, the 10th Imam Hazrat Imam Ali al-Naqi (A.S).'
+                        'q' => 'What is the difference between Rizvi and Naqvi Syeds?',
+                        'a' => 'Both are Hussaini Syeds descending from Imam Muhammad al-Taqi (9th Imam). Rizvi Syeds descend via his younger son Hazrat Musa al-Mubarraqa (taking the nisba of Imam Ali al-Raza), whereas Naqvi Syeds descend via his elder son, the 10th Imam Hazrat Imam Ali al-Naqi (A.S).'
                     ],
                     [
-                        'q': 'Are Rizvi and Razavi the exact same lineage?',
-                        'a': 'Yes. Razavi (Persian/Arabic transliteration) and Rizvi (Urdu/South Asian transliteration) refer to the identical noble lineage descending from Imam Ali al-Raza (A.S).'
+                        'q' => 'Are Rizvi and Razavi the exact same lineage?',
+                        'a' => 'Yes. Razavi (Persian/Arabic transliteration) and Rizvi (Urdu/South Asian transliteration) refer to the identical noble lineage descending from Imam Ali al-Raza (A.S).'
                     ],
                     [
-                        'q': 'Who was Hazrat Musa al-Mubarraqa?',
-                        'a': 'Hazrat Musa al-Mubarraqa (214–296 AH) was the younger son of the 9th Imam, Imam Muhammad al-Taqi (A.S). He migrated from Medina to Qom, Iran, in 256 AH and is the direct forefather of the vast majority of documented Rizvi Sadaat.'
+                        'q' => 'Who was Hazrat Musa al-Mubarraqa?',
+                        'a' => 'Hazrat Musa al-Mubarraqa (214–296 AH) was the younger son of the 9th Imam, Imam Muhammad al-Taqi (A.S). He migrated from Medina to Qom, Iran, in 256 AH and is the direct forefather of the vast majority of documented Rizvi Sadaat.'
                     ],
                     [
-                        'q': 'Where did Rizvi Syeds first settle in Pakistan and India?',
-                        'a': 'Early 13th-century settlements were established in Bhakkar and Rohri (Sindh), followed by major scholarly towns across Uttar Pradesh and Bihar (Lucknow, Zaidpur, Karari, Hallaur, Jaunpur, and Amroha) during the Delhi Sultanate and Mughal eras.'
+                        'q' => 'Where did Rizvi Syeds first settle in Pakistan and India?',
+                        'a' => 'Early 13th-century settlements were established in Bhakkar and Rohri (Sindh), followed by major scholarly towns across Uttar Pradesh and Bihar (Lucknow, Zaidpur, Karari, Hallaur, Jaunpur, and Amroha) during the Delhi Sultanate and Mughal eras.'
                     ],
                     [
-                        'q': 'Are Rizvi Syeds Hussaini or Hasani Syeds?',
-                        'a': 'Rizvi Syeds are Hussaini Syeds, tracing patrilineally through Imam Hussain ibn Ali (A.S), the 3rd Imam, down to the 8th Imam, Imam Ali al-Raza (A.S).'
+                        'q' => 'Are Rizvi Syeds Hussaini or Hasani Syeds?',
+                        'a' => 'Rizvi Syeds are Hussaini Syeds, tracing patrilineally through Imam Hussain ibn Ali (A.S), the 3rd Imam, down to the 8th Imam, Imam Ali al-Raza (A.S).'
                     ],
                     [
-                        'q': 'How are Rizvi and Taqvi Syeds related?',
-                        'a': 'Rizvi and Taqvi Syeds are closely intertwined sister branches; both trace through the 9th Imam, Imam Muhammad al-Taqi (A.S), with some households adopting the nisba Taqvi and others Rizvi/Razavi.'
+                        'q' => 'How are Rizvi and Taqvi Syeds related?',
+                        'a' => 'Rizvi and Taqvi Syeds are closely intertwined sister branches; both trace through the 9th Imam, Imam Muhammad al-Taqi (A.S), with some households adopting the nisba Taqvi and others Rizvi/Razavi.'
                     ],
                     [
-                        'q': 'Can both Sunni and Shia Muslims be Rizvi Syeds?',
-                        'a': 'Yes. Syed/Rizvi is a biological patrilineal genealogy (Nasab), not a sectarian label. While many Rizvi families belong to the Twelver Shia tradition, there are also respected Sunni Rizvi families across South Asia.'
+                        'q' => 'Can both Sunni and Shia Muslims be Rizvi Syeds?',
+                        'a' => 'Yes. Syed/Rizvi is a biological patrilineal genealogy (Nasab), not a sectarian label. While many Rizvi families belong to the Twelver Shia tradition, there are also respected Sunni Rizvi families across South Asia.'
                     ],
                     [
-                        'q': 'How can I verify my Rizvi Shajra-e-Nasab?',
-                        'a': 'Compile at least 4 to 6 generations of paternal names, identify your ancestral town (qasbah), preserve handwritten Shajra scrolls or headstone inscriptions, and cross-check them against verified genealogical registers (Naqib al-Ashraf) and Shajjra.com.'
+                        'q' => 'How can I verify my Rizvi Shajra-e-Nasab?',
+                        'a' => 'Compile at least 4 to 6 generations of paternal names, identify your ancestral town (qasbah), preserve handwritten Shajra scrolls or headstone inscriptions, and cross-check them against verified genealogical registers (Naqib al-Ashraf) and Shajjra.com.'
                     ],
                     [
-                        'q': 'Where is the shrine of Imam Ali al-Raza (A.S)?',
-                        'a': 'The shrine of Hazrat Imam Ali ibn Musa al-Raza (A.S) is located in Mashhad, Khorasan Province, Iran, and is one of the largest and most visited Islamic sanctuaries in the world.'
+                        'q' => 'Where is the shrine of Imam Ali al-Raza (A.S)?',
+                        'a' => 'The shrine of Hazrat Imam Ali ibn Musa al-Raza (A.S) is located in Mashhad, Khorasan Province, Iran, and is one of the largest and most visited Islamic sanctuaries in the world.'
                     ],
                 ]
             ],
@@ -2738,46 +2738,46 @@ class ArticleController extends Controller
                     'Continue exploring the complete prophetic and Ahl al-Bayt family tree across our companion guides: <a href="/articles/hazrat-ali-family-tree-complete-guide" class="text-gold-600 dark:text-gold-300 font-semibold hover:underline">Family Tree of Hazrat Ali (A.S)</a>, <a href="/articles/family-tree-of-imam-hussain-and-hazrat-ali" class="text-gold-600 dark:text-gold-300 font-semibold hover:underline">Family Tree of Imam Hussain (A.S)</a>, <a href="/articles/naqvi-syed-caste-history-family-tree-and-branches" class="text-gold-600 dark:text-gold-300 font-semibold hover:underline">Naqvi Syed History &amp; Family Tree</a>, <a href="/articles/rizvi-syed-caste-history-family-tree-lineage" class="text-gold-600 dark:text-gold-300 font-semibold hover:underline">Rizvi Syed Lineage Guide</a>, and honor departed ancestors on <a href="/memorials" class="text-gold-600 dark:text-gold-300 font-semibold hover:underline">Shajjra Living Memorials</a>.',
                     '<div dir="rtl" lang="ur" class="my-6 rounded-xl border border-gold-500/30 bg-gold-50/40 dark:bg-navy-900/70 p-6" style="font-family: \'Noto Nastaliq Urdu\', \'Amiri\', serif; line-height: 2.2;"><h3 class="text-xl font-bold text-gold-700 dark:text-gold-300 mb-3">اردو خلاصہ: حضرت امام حسن عسکری علیہ السلام کا شجرہ نسب، والدین، برادران اور تاریخِ سامرا</h3><p class="text-sm text-navy-900 dark:text-ivory-100 mb-3"><strong>حضرت امام حسن بن علی العسکری علیہ السلام</strong> (ولادت: 232 ہجری مدینہ منورہ، شہادت: 8 ربیع الاول 260 ہجری سامرا، عراق) اہلِ بیتِ اطہار کے گیارہویں امام ہیں۔ آپ کا شجرہ نسب گیارہ پشتوں میں بلاواسطہ رسولِ اکرم ﷺ اور حضرت سیدہ فاطمۃ الزہراء سلام اللہ علیہا سے ملتا ہے۔ آپ کے والدِ گرامی دسویں امام <strong>حضرت امام علی نقی الہادی علیہ السلام</strong> اور والدہ محترمہ <strong>بی بی سلیل (حدیث / سوسن)</strong> تھیں۔</p><p class="text-sm text-navy-900 dark:text-ivory-100 mb-3">عباسی خلیفہ متوکل کے حکم پر جب امام علی نقی علیہ السلام کو مدینہ سے عراق کی فوجی چھاؤنی <strong>سامرا (العسکر)</strong> منتقل کیا گیا تو امام حسن علیہ السلام بچپن ہی میں اپنے والد کے ہمراہ وہاں نظر بند رہے؛ اسی نسبت سے آپ کو <strong>عسکری</strong> اور دونوں بزرگواروں کو <em>عسکریین</em> کہا جاتا ہے۔ آپ کے برادران میں <strong>سید محمد سبع الدجیل</strong> (مدفون بلد، عراق)، <strong>سید حسین</strong> اور <strong>جعفر بن علی</strong> تاریخی کتب میں معروف ہیں۔</p><p class="text-sm text-navy-900 dark:text-ivory-100 mb-3">مختصر 28 سالہ حیاتِ مبارکہ اور سخت عباسی پہرے کے باوجود آپ نے چھ سالہ دورِ امامت (254–260 ہجری) میں وکلاء اور علماء کے منظم نیٹ ورک کے ذریعے امت کی علمی و روحانی رہنمائی فرمائی اور امت کو دورِ غیبت کے لیے تیار کیا۔ آپ بارہویں امام <strong>حضرت امام محمد مہدی علیہ السلام</strong> کے والدِ گرامی ہیں، اور آپ کا روضہ مبارک سامرا (عراق) میں اپنے والد گرامی کے پہلو میں واقع ہے۔</p></div>',
                 ],
-                'faqs': [
+                'faqs' => [
                     [
-                        'q': 'Who were the parents of Hazrat Imam Hasan al-Askari (A.S)?',
-                        'a': 'His father was the 10th Imam, Hazrat Imam Ali al-Hadi (al-Naqi) (A.S), and his mother is recorded in classical biographical sources as Sayyida Saleel (also known as Hudayth or Sawsan).'
+                        'q' => 'Who were the parents of Hazrat Imam Hasan al-Askari (A.S)?',
+                        'a' => 'His father was the 10th Imam, Hazrat Imam Ali al-Hadi (al-Naqi) (A.S), and his mother is recorded in classical biographical sources as Sayyida Saleel (also known as Hudayth or Sawsan).'
                     ],
                     [
-                        'q': 'Why is Imam Hasan (A.S) called al-Askari?',
-                        'a': 'He and his father Imam Ali al-Hadi (A.S) were forced by the Abbasid caliphate to reside under military surveillance in Samarra, Iraq, which was a fortified military garrison town known as Al-Askar.'
+                        'q' => 'Why is Imam Hasan (A.S) called al-Askari?',
+                        'a' => 'He and his father Imam Ali al-Hadi (A.S) were forced by the Abbasid caliphate to reside under military surveillance in Samarra, Iraq, which was a fortified military garrison town known as Al-Askar.'
                     ],
                     [
-                        'q': 'Who were the brothers of Imam Hasan al-Askari (A.S)?',
-                        'a': 'Historical sources record his brothers as Sayyid Muhammad ibn Ali al-Hadi (Sab\' al-Dujayl, buried in Balad, Iraq), Sayyid Husayn ibn Ali al-Hadi, and Ja\'far ibn Ali al-Hadi.'
+                        'q' => 'Who were the brothers of Imam Hasan al-Askari (A.S)?',
+                        'a' => 'Historical sources record his brothers as Sayyid Muhammad ibn Ali al-Hadi (Sab\' al-Dujayl, buried in Balad, Iraq), Sayyid Husayn ibn Ali al-Hadi, and Ja\'far ibn Ali al-Hadi.'
                     ],
                     [
-                        'q': 'When and where was Imam Hasan al-Askari (A.S) born?',
-                        'a': 'He was born in Medina in 232 AH (846 CE) before his family was forcibly relocated to Samarra, Iraq, around 233 AH.'
+                        'q' => 'When and where was Imam Hasan al-Askari (A.S) born?',
+                        'a' => 'He was born in Medina in 232 AH (846 CE) before his family was forcibly relocated to Samarra, Iraq, around 233 AH.'
                     ],
                     [
-                        'q': 'Where is Hazrat Imam Hasan al-Askari (A.S) buried?',
-                        'a': 'He is buried in Samarra, Iraq, beside his father Imam Ali al-Hadi (A.S), inside the golden-domed Al-Askari Shrine.'
+                        'q' => 'Where is Hazrat Imam Hasan al-Askari (A.S) buried?',
+                        'a' => 'He is buried in Samarra, Iraq, beside his father Imam Ali al-Hadi (A.S), inside the golden-domed Al-Askari Shrine.'
                     ],
                     [
-                        'q': 'Who is the son of Imam Hasan al-Askari (A.S)?',
-                        'a': 'In Twelver Shia Islamic tradition, he is the father of the 12th Imam, Hazrat Imam Muhammad al-Mahdi (A.S), born in Samarra in 255 AH (869 CE) to Sayyida Narjis.'
+                        'q' => 'Who is the son of Imam Hasan al-Askari (A.S)?',
+                        'a' => 'In Twelver Shia Islamic tradition, he is the father of the 12th Imam, Hazrat Imam Muhammad al-Mahdi (A.S), born in Samarra in 255 AH (869 CE) to Sayyida Narjis.'
                     ],
                     [
-                        'q': 'How old was Imam Hasan al-Askari (A.S) when he was martyred?',
-                        'a': 'He was martyred on 8 Rabi\' al-Awwal 260 AH (874 CE) at approximately 28 years of age, making his Imamate span six years (254–260 AH).'
+                        'q' => 'How old was Imam Hasan al-Askari (A.S) when he was martyred?',
+                        'a' => 'He was martyred on 8 Rabi\' al-Awwal 260 AH (874 CE) at approximately 28 years of age, making his Imamate span six years (254–260 AH).'
                     ],
                     [
-                        'q': 'Who was Sayyid Muhammad Sab\' al-Dujayl?',
-                        'a': 'Sayyid Muhammad ibn Ali al-Hadi was the elder brother of Imam Hasan al-Askari (A.S). He passed away in 252 AH during his father\'s lifetime and his revered shrine is located in Balad, Iraq.'
+                        'q' => 'Who was Sayyid Muhammad Sab\' al-Dujayl?',
+                        'a' => 'Sayyid Muhammad ibn Ali al-Hadi was the elder brother of Imam Hasan al-Askari (A.S). He passed away in 252 AH during his father\'s lifetime and his revered shrine is located in Balad, Iraq.'
                     ],
                     [
-                        'q': 'How did Imam Hasan al-Askari (A.S) guide followers under house arrest?',
-                        'a': 'He communicated through a disciplined network of trusted scholarly deputies (Wukala) across Baghdad, Kufa, Qom, and Khorasan, answering legal and theological questions via authenticated letters (Tawqi\'at).'
+                        'q' => 'How did Imam Hasan al-Askari (A.S) guide followers under house arrest?',
+                        'a' => 'He communicated through a disciplined network of trusted scholarly deputies (Wukala) across Baghdad, Kufa, Qom, and Khorasan, answering legal and theological questions via authenticated letters (Tawqi\'at).'
                     ],
                     [
-                        'q': 'Are Askari Syeds related to Imam Hasan al-Askari (A.S)?',
-                        'a': 'The surname Askari is used across South Asia and Iran both as a devotional nisba honoring the 11th Imam and by certain Naqvi/Hussaini families tracing their lineage through the household of Imam Ali al-Hadi (A.S) in Samarra.'
+                        'q' => 'Are Askari Syeds related to Imam Hasan al-Askari (A.S)?',
+                        'a' => 'The surname Askari is used across South Asia and Iran both as a devotional nisba honoring the 11th Imam and by certain Naqvi/Hussaini families tracing their lineage through the household of Imam Ali al-Hadi (A.S) in Samarra.'
                     ],
                 ]
             ],
