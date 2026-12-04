@@ -264,3 +264,44 @@ Problems found in the original launch, now fixed:
 - `ArticleController.php` quote escaping (`\'`) and `updated_at` rules: see `SEO_MASTER_STRATEGY_AND_PROGRESS_TRACKER.md` pre-flight checklist.
 - After any deploy: `php artisan route:clear && view:clear && cache:clear` (sitemaps cache 24h).
 - Files touched this session: `app/Http/Controllers/TasbeehController.php`, `app/Http/Controllers/ArticleController.php`, `routes/web.php`, `resources/views/tasbeeh/index.blade.php`, `resources/views/layouts/partials/modern-nav.blade.php`.
+
+
+---
+
+## Upcoming Changes & Next-Session Roadmap (Saved: December 4, 2026)
+
+### Completed in December 4, 2026 Session (Live on Production)
+- **Option C (SEO & Tasbeeh Polish):** Custom `1200x630` OG image (`public/images/og-tasbeeh-counter-guide.jpg`), trailing punctuation `301` tolerance in `ArticleController::show()`, live global count pill in `modern-nav.blade.php`, and tap nudge on `/tasbeeh`.
+- **Expanded `/tasbeeh` Bilingual Guide:** Added English + Urdu sections for *Tasbeeh Fatima*, *Durood*, *Free Zikr*, *Dhikar*, and *Azkaar*.
+- **3 New Long-Form Pillar Articles (2,700–3,560+ words each, 10 FAQs, Urdu guides, Sitemap & IndexNow `200 OK`):**
+  1. `https://shajjra.com/articles/nadra-8009-sms-family-tree-cnic-check-pakistan`
+  2. `https://shajjra.com/articles/rizvi-syed-caste-history-family-tree-lineage`
+  3. `https://shajjra.com/articles/hazrat-imam-hasan-askari-family-tree-and-lineage`
+
+---
+
+### Track 1: Next Major Feature Phase (Ready to Build)
+- **Option 3 — Sufi Shajra Sharif Daily Manajat & Silsila Tracker (`/shajra-sharif-tracker`)**
+  - **Spiritual Golden Chain Navigator:** Interactive 42-link timeline from the Prophet Muhammad ﷺ and Hazrat Ali (a.s) down to modern Mashaykh (Hazrat Abdul Qadir Jilani, Khwaja Moinuddin Chishti, etc.).
+  - **Silsila Order Switcher:** Support for *Qadiriyya / Razaviyya / Attariyya*, *Chishtiyya*, *Suhrawardiyya*, and *Naqshbandiyya*.
+  - **Daily Litany & Streak Tracker:** Morning/evening completion tracking with `localStorage` streak counter (similar to Tasbeeh).
+  - **Targeted SEO Landing Pages:** `/shajra-sharif-tracker`, `/silsila-qadria`, `/silsila-chishtia` to capture high-volume search intent.
+
+### Track 2: Living Memorials (Pathway 2) — Advanced Enhancements
+1. **Barsi / Death Anniversary Discovery:**
+   - Automated module on `/memorials` highlighting ancestors whose death anniversaries (`dod` / `yod`) occur in the current month.
+   - "Add to Calendar" / WhatsApp family prayer reminder trigger.
+2. **Audio Recitation Player in Reader Modal:**
+   - Embedded, respectful Arabic audio playback inside `memorial-card.blade.php` for Surah Al-Fatiha and Durood Sharif.
+3. **Automated Feature & Regression Test Suite:**
+   - Automated PHPUnit tests for `AncestorMemorialService` (deceased eligibility verification, living profile exclusion, idempotency checks, and rate-limiting).
+
+### Track 3: SEO & Google Search Console Monitoring
+1. **GSC Indexing Inspection:**
+   - Verify GSC processing for `https://shajjra.com/sitemap.xml` and the requested indexing queue (`/articles/isal-e-sawab-ka-tarika-fatiha-durood-dua-for-deceased`, `/memorials`, and the 3 new Dec 4 pillar articles).
+2. **Striking Distance Ranking Review (14-Day Baseline):**
+   - Review positions 4–10 in GSC for `shajra nasab`, `naqvi caste`, `shajra attaria`, `rizvi caste`, `nadra 8009`, and `isal e sawab`.
+
+### Track 4: Repository Hygiene
+- **Merge Feature Branch to `main`:**
+  - Currently on `phase-4-pathway-2-living-memorials`. Merge cleanly into local `main` before starting the next major phase.
