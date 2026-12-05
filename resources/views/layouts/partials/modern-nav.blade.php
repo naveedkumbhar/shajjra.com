@@ -21,26 +21,52 @@
 
 <style>
     .tasbeeh-cta {
-        position: relative; display: inline-flex; align-items: center; gap: 8px; overflow: hidden;
-        padding: 8px 14px; border-radius: 999px; white-space: nowrap; flex: 0 0 auto; min-width: max-content;
-        font-weight: 800; font-size: 14px; color: #0a1730 !important; text-decoration: none;
+        position: relative; display: inline-flex; align-items: center; gap: 6px; overflow: hidden;
+        padding: 6px 12px; border-radius: 999px; white-space: nowrap; flex: 0 0 auto; min-width: max-content;
+        font-weight: 800; font-size: 13px; color: #0a1730 !important; text-decoration: none;
         background: linear-gradient(135deg, #f5d676 0%, #d4a62a 50%, #f5d676 100%);
         background-size: 200% 200%;
-        box-shadow: 0 0 0 1px rgba(255,236,170,.7), 0 4px 18px -2px rgba(212,166,42,.65);
+        box-shadow: 0 0 0 1px rgba(255,236,170,.7), 0 3px 14px -2px rgba(212,166,42,.55);
         animation: tasbeehGlow 2.4s ease-in-out infinite, tasbeehGradient 6s ease infinite;
-        transition: transform .15s ease;
+        transition: transform .15s ease, box-shadow .15s ease;
     }
-    .tasbeeh-cta:hover { transform: translateY(-1px) scale(1.04); }
+    .tasbeeh-cta:hover { transform: translateY(-1px) scale(1.03); }
     .tasbeeh-cta::after { /* moving shine */
         content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
         background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent);
         transform: skewX(-20deg); animation: tasbeehShine 3s ease-in-out infinite;
     }
-    .tasbeeh-cta-icon { font-size: 16px; display: inline-block; animation: tasbeehSwing 2.4s ease-in-out infinite; transform-origin: top center; }
-    .tasbeeh-cta-ar { font-family: 'Noto Nastaliq Urdu', 'Amiri', serif; font-size: 15px; line-height: 1; }
+    .tasbeeh-cta-icon { font-size: 14px; display: inline-block; animation: tasbeehSwing 2.4s ease-in-out infinite; transform-origin: top center; }
+    .tasbeeh-cta-ar { font-family: 'Noto Nastaliq Urdu', 'Amiri', serif; font-size: 13px; line-height: 1; }
     .tasbeeh-cta-live {
         display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 999px;
-        background: #0a1730; color: #fff; font-size: 9px; letter-spacing: .12em; font-weight: 800;
+        background: #0a1730; color: #fff; font-size: 9px; letter-spacing: .1em; font-weight: 800;
+    }
+    .nav-pill-btn {
+        display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px;
+        white-space: nowrap; flex: 0 0 auto; font-size: 13px; font-weight: 600;
+        color: #f8f5ec; background: rgba(255,255,255,.06);
+        border: 1px solid rgba(212,175,55,.28); text-decoration: none;
+        transition: all .18s ease; cursor: pointer;
+    }
+    .nav-pill-btn:hover, .nav-pill-btn.active {
+        background: rgba(212,175,55,.16); border-color: rgba(245,214,118,.7); color: #f5d676;
+        transform: translateY(-1px);
+    }
+    .nav-dropdown-panel {
+        position: absolute; top: calc(100% + 10px); left: 0; min-width: 240px;
+        background: #0b1933; border: 1px solid rgba(212,175,55,.35); border-radius: 12px;
+        padding: 6px; box-shadow: 0 18px 40px -10px rgba(0,0,0,.65); z-index: 60;
+    }
+    .nav-dropdown-item {
+        display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px;
+        color: #f8f5ec; font-size: 13px; font-weight: 500; text-decoration: none; transition: all .15s ease;
+    }
+    .nav-dropdown-item:hover, .nav-dropdown-item.active {
+        background: rgba(212,175,55,.15); color: #f5d676;
+    }
+    @media (max-width: 1439px) {
+        .tasbeeh-cta:not(.tasbeeh-cta-block) .tasbeeh-cta-ar { display: none; }
     }
     .tasbeeh-cta-live i { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; animation: tasbeehDot 1.2s ease-in-out infinite; }
     .tasbeeh-cta-block { display: flex; justify-content: center; margin: 8px 0; padding: 12px 14px; }
@@ -80,32 +106,62 @@
     @media (prefers-reduced-motion: reduce) { .tasbeeh-cta, .tasbeeh-cta::after, .tasbeeh-cta-icon, .tasbeeh-cta-live i { animation: none !important; } }
 </style>
 
-<headerx-data="{ open: false, userMenu: false }"
+<header x-data="{ open: false, userMenu: false, archiveOpen: false }"
         class="sticky top-0 z-40 bg-navy-gradient text-ivory-50 shadow-[0_4px_24px_-12px_rgb(10_23_48_/_0.45)] ring-1 ring-gold-500/20">
     {{-- Top gold hairline --}}
     <div class="h-[3px] bg-gradient-to-r from-gold-500 via-gold-300 to-gold-500"></div>
 
     <div class="container-page">
-        <div class="flex h-20 items-center justify-between gap-4">
+        <div class="flex h-20 items-center justify-between gap-2">
             {{-- Crest / brand --}}
-            <a href="{{ url('/') }}" class="flex items-center gap-3 group">
-                <span class="grid h-11 w-11 place-items-center rounded-sm bg-gold-500 text-navy-950 ring-2 ring-gold-300/60 transition group-hover:bg-gold-400">
-                    <svg viewBox="0 0 24 24" fill="none" class="h-6 w-6" stroke="currentColor" stroke-width="1.8">
+            <a href="{{ url('/') }}" class="flex items-center gap-2.5 group shrink-0">
+                <span class="grid h-10 w-10 place-items-center rounded-sm bg-gold-500 text-navy-950 ring-2 ring-gold-300/60 transition group-hover:bg-gold-400">
+                    <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 0v12m0-12H8m4 0h4m-4 12H6m6 0h6m-9-6h6m-3-3v3m0 3v3"/>
                     </svg>
                 </span>
                 <span class="flex flex-col leading-none">
-                    <span class="font-display text-2xl font-bold tracking-tight text-ivory-50">{{ config('app.name', 'Shajjra') }}</span>
-                    <span class="mt-1 text-[10px] font-sans uppercase tracking-[0.32em] text-gold-300/90">Family Archive</span>
+                    <span class="font-display text-xl font-bold tracking-tight text-ivory-50">{{ config('app.name', 'Shajjra') }}</span>
+                    <span class="mt-0.5 text-[9px] font-sans uppercase tracking-[0.28em] text-gold-300/90">Family Archive</span>
                 </span>
             </a>
 
-            {{-- Desktop nav --}}
-            <nav class="hidden lg:flex items-center gap-1">
+            {{-- Desktop nav: unified, synchronized single-row --}}
+            <nav class="hidden lg:flex items-center gap-1.5 min-w-0">
+                {{-- Interactive Archive Dropdown --}}
+                @php
+                    $archiveRoutes = ['users.directory', 'landing.shajra-nasab', 'family-tree-template', 'users.search', 'resting-places.list', 'resting-places.index', 'backups.index', 'cemeteries.index'];
+                    $archiveActive = in_array($currentRoute, $archiveRoutes, true);
+                @endphp
+                <div class="relative" @click.outside="archiveOpen = false">
+                    <button type="button" @click="archiveOpen = !archiveOpen"
+                            class="nav-pill-btn {{ $archiveActive ? 'active' : '' }}"
+                            aria-expanded="false" aria-haspopup="true">
+                        <span>🏛️</span>
+                        <span>Archive</span>
+                        <svg class="h-3.5 w-3.5 transition-transform" :class="archiveOpen ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div x-show="archiveOpen" x-cloak x-transition.origin.top.left class="nav-dropdown-panel">
+                        <a href="{{ route('users.directory') }}" class="nav-dropdown-item {{ $currentRoute === 'users.directory' ? 'active' : '' }}"><span>👥</span><span>Family Directory</span></a>
+                        <a href="{{ route('landing.shajra-nasab') }}" class="nav-dropdown-item {{ $currentRoute === 'landing.shajra-nasab' ? 'active' : '' }}"><span>🌳</span><span>Shajra Nasab</span></a>
+                        <a href="{{ route('users.search') }}" class="nav-dropdown-item {{ $currentRoute === 'users.search' ? 'active' : '' }}"><span>🔍</span><span>{{ __('app.search_your_family') }}</span></a>
+                        <a href="{{ route('family-tree-template') }}" class="nav-dropdown-item {{ $currentRoute === 'family-tree-template' ? 'active' : '' }}"><span>📄</span><span>Family Tree Templates</span></a>
+                        @if (Auth::user() && Auth::user()->is_super_admin == 1)
+                            <div class="my-1 h-px bg-gold-500/20"></div>
+                            <a href="{{ route('resting-places.index') }}" class="nav-dropdown-item {{ str_starts_with($currentRoute ?? '', 'resting-places.') ? 'active' : '' }}"><span>📍</span><span>Resting Places (Admin)</span></a>
+                            <a href="{{ route('cemeteries.index') }}" class="nav-dropdown-item {{ str_starts_with($currentRoute ?? '', 'cemeteries.') ? 'active' : '' }}"><span>🪦</span><span>Cemeteries</span></a>
+                            <a href="{{ route('backups.index') }}" class="nav-dropdown-item {{ $currentRoute === 'backups.index' ? 'active' : '' }}"><span>💾</span><span>Backups</span></a>
+                        @else
+                            <a href="{{ route('resting-places.list') }}" class="nav-dropdown-item {{ $currentRoute === 'resting-places.list' ? 'active' : '' }}"><span>📍</span><span>Resting Places</span></a>
+                        @endif
+                    </div>
+                </div>
+
+                {{-- 4 Synchronized Interactive Feature Pills --}}
                 @foreach ($navItems as $item)
                     @if (!empty($item['cta']))
                         @php $m = $ctaMeta[$item['cta']]; @endphp
-                        <a href="{{ route($item['route']) }}" class="tasbeeh-cta cta-{{ $item['cta'] }} mx-1" aria-label="{{ $m['aria'] }}">
+                        <a href="{{ route($item['route']) }}" class="tasbeeh-cta cta-{{ $item['cta'] }}" aria-label="{{ $m['aria'] }}">
                             @if ($m['live'])<span class="tasbeeh-cta-live"><i></i>LIVE</span>@endif
                             <span class="tasbeeh-cta-icon" aria-hidden="true">{{ $m['icon'] }}</span>
                             <span class="tasbeeh-cta-text">{{ $item['label'] }}</span>
@@ -114,25 +170,18 @@
                             @endif
                             <span class="tasbeeh-cta-ar" lang="ur" dir="rtl">{{ $m['ar'] }}</span>
                         </a>
-                    @else
-                        <a href="{{ route($item['route']) }}"
-                           class="nav-link {{ $currentRoute === $item['route'] ? 'nav-link-active' : '' }}">
-                            {{ $item['label'] }}
-                        </a>
                     @endif
                 @endforeach
 
-                @if (Auth::user() && Auth::user()->is_super_admin == 1)
-                    <a href="{{ route('backups.index') }}" class="nav-link {{ $currentRoute === 'backups.index' ? 'nav-link-active' : '' }}">Backup</a>
-                    <a href="{{ route('resting-places.index') }}" class="nav-link {{ str_starts_with($currentRoute ?? '', 'resting-places.') ? 'nav-link-active' : '' }}">Resting Places</a>
-                    <a href="{{ route('cemeteries.index') }}" class="nav-link {{ str_starts_with($currentRoute ?? '', 'cemeteries.') ? 'nav-link-active' : '' }}">Cemeteries</a>
-                @elseif (!Auth::user())
-                    <a href="{{ route('resting-places.list') }}" class="nav-link {{ $currentRoute === 'resting-places.list' ? 'nav-link-active' : '' }}">Resting Places</a>
-                @endif
+                {{-- Direct Contact Pill --}}
+                <a href="{{ route('contact') }}" class="nav-pill-btn {{ $currentRoute === 'contact' ? 'active' : '' }}">
+                    <span>✉️</span>
+                    <span>Contact</span>
+                </a>
             </nav>
 
             {{-- Right side --}}
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 shrink-0">
                 {{-- Theme toggle --}}
                 <button
                     type="button"
@@ -151,9 +200,9 @@
                 </button>
 
                 @if (Auth::guest())
-                    <a href="{{ route('login') }}" rel="nofollow" class="btn-gold hidden sm:inline-flex">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12H3m4-4-4 4 4 4m8-12v16"/></svg>
-                        Sign In
+                    <a href="{{ route('login') }}" rel="nofollow" class="btn-gold hidden sm:inline-flex whitespace-nowrap shrink-0 !py-2 !px-3.5 !text-xs">
+                        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12H3m4-4-4 4 4 4m8-12v16"/></svg>
+                        <span>Sign In</span>
                     </a>
                 @else
                     <div class="relative hidden lg:block" x-data @click.outside="userMenu = false">
