@@ -68,6 +68,14 @@ class AncestorMemorialService
             }
         }
 
+        // 4. Historical birth year (born > 110 years ago, i.e. <= 1915)
+        if (!empty($user->yob)) {
+            $yobInt = (int) $user->yob;
+            if ($yobInt > 0 && $yobInt <= 1915) {
+                return true;
+            }
+        }
+
         // If no verified historical status and no dod/yod, consider living/ineligible
         return false;
     }

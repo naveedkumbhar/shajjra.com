@@ -183,11 +183,19 @@ class MemorialController extends Controller
             ->where(function ($q) {
                 $q->whereNotNull('dod')
                   ->orWhereNotNull('yod')
+                  ->orWhere(function ($sub) {
+                      $sub->whereNotNull('yob')
+                          ->where('yob', '>', 0)
+                          ->where('yob', '<=', 1915);
+                  })
+                  ->orWhereRaw('CHAR_LENGTH(TRIM(COALESCE(bio, ""))) >= 80')
+                  ->orWhereNull('father_id')
                   ->orWhereIn('id', [
                       'e30dd88e-f75a-422c-b32e-f6f44e85ea05', // Imam Ali (a.s)
                       'b36ab413-f3a0-4c5a-9283-ff1016ed7a3e', // Imam Hussain (a.s)
                       '52a3c857-28c1-4836-8ddf-5cd229c699c7', // Syeda Murtazai Begum
                       '80bf4e3d-7a2f-40ac-9da5-b99d9e7b5c74', // Syed Baqar Hussain
+                      '3b4d8067-357c-4d10-b32c-b7b1b407c48a', // Syed Jaffer Hussain
                   ]);
             });
 

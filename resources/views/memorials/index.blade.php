@@ -1,7 +1,7 @@
 @extends('layouts.modern')
 
-@section('title', 'Living Memorials & Isal-e-Sawab Directory (یادِ رفتگاں) | Shajjra')
-@section('meta_description', 'Discover verified living ancestor memorials, send Isal-e-Sawab, recite Surah Al-Fatiha & Durood Sharif, and invite family members to collective prayers on Shajjra.')
+@section('title', 'Online Isal-e-Sawab & Islamic Memorials (یادِ رفتگاں) – Dedicate Fatiha & Durood | Shajjra')
+@section('meta_description', 'Send Isal-e-Sawab online for deceased parents and ancestors. Recite Surah Al-Fatiha, Durood Sharif, Surah Yaseen & Dua-e-Maghfirat, track collective family prayers, and explore Islamic memorials on Shajjra.')
 @section('canonical', route('memorials.index'))
 
 @section('schema')
@@ -9,8 +9,8 @@
 {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Living Memorials & Isal-e-Sawab Directory (یادِ رفتگاں)",
-    "description": "Shajjra ancestor memorials directory enabling families to remember deceased ancestors respectfully, recite Quranic surahs, and track collective Isal-e-Sawab prayers.",
+    "name": "Online Isal-e-Sawab & Islamic Memorials Directory (یادِ رفتگاں)",
+    "description": "Shajjra Islamic memorials directory enabling families to remember deceased ancestors respectfully, recite Surah Al-Fatiha, Durood Sharif, and Surah Yaseen, and track collective Isal-e-Sawab prayers.",
     "url": "{{ route('memorials.index') }}",
     "breadcrumb": {
         "@type": "BreadcrumbList",
@@ -24,11 +24,43 @@
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "Memorials (یادِ رفتگاں)",
+                "name": "Online Isal-e-Sawab & Memorials (یادِ رفتگاں)",
                 "item": "{{ route('memorials.index') }}"
             }
         ]
     }
+}
+</script>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "How do I send Isal-e-Sawab online for a deceased family member?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Open any ancestor's memorial profile in the Shajjra Memorials Directory, choose a recitation such as Surah Al-Fatiha, Durood Sharif, Surah Yaseen, or Dua-e-Maghfirat, recite it with the built-in Arabic and Urdu text, and tap confirm to add your recitation to the collective family prayer count."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What recitations are best for Isal-e-Sawab for deceased parents and ancestors?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Commonly recommended recitations for Isal-e-Sawab include Surah Al-Fatiha, Durood Sharif, Surah Al-Ikhlas (three times), Surah Yaseen, Ayatul Kursi, and sincere Dua-e-Maghfirat asking Allah to grant forgiveness and elevated ranks to the departed soul."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I invite family members to join collective Fatiha or Quran Khwani via WhatsApp?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Every memorial profile on Shajjra includes a WhatsApp share button and downloadable memorial card so relatives across cities and countries can join together in reciting Fatiha, Durood, and Surah Yaseen."
+            }
+        }
+    ]
 }
 </script>
 @endsection
@@ -129,17 +161,17 @@
                     <span>🌸</span> Living Memorials Suite
                 </span>
 
-                <h1 class="mt-4 font-serif text-3xl sm:text-5xl font-bold tracking-tight text-amber-200"
-                    dir="rtl" style="font-family: 'Amiri', 'Noto Nastaliq Urdu', serif;">
+                <p class="mt-4 font-serif text-2xl sm:text-3xl font-bold tracking-tight text-amber-200"
+                   dir="rtl" style="font-family: 'Amiri', 'Noto Nastaliq Urdu', serif;">
                     یادِ رفتگاں و ایصالِ ثواب
+                </p>
+
+                <h1 class="mt-2 text-2xl sm:text-4xl font-display font-bold text-ivory-50">
+                    Online Isal-e-Sawab &amp; Islamic Memorials Directory
                 </h1>
 
-                <h2 class="mt-2 text-lg sm:text-xl font-display font-medium text-emerald-100/90">
-                    In Loving Remembrance of Departed Forebears
-                </h2>
-
                 <p class="mt-4 font-serif text-sm sm:text-base leading-relaxed text-emerald-200/80">
-                    Honor your deceased ancestors with authentic Islamic recitations. Dedicate <strong>Surah Al-Fatiha</strong>, <strong>Durood Sharif</strong>, and <strong>Surah Yaseen</strong>, view collective prayer totals, and invite family members to join through WhatsApp.
+                    Honor your deceased parents and ancestors with authentic Islamic recitations. Dedicate <strong>Surah Al-Fatiha</strong>, <strong>Durood Sharif</strong>, <strong>Surah Yaseen</strong>, and <strong>Dua-e-Maghfirat</strong>, view collective prayer totals, and invite family members to join via WhatsApp.
                 </p>
 
                 {{-- Quick Guide & Resting Places Banner --}}
@@ -243,6 +275,12 @@
                                         <span>{{ ucwords(strtolower($ancestor->city)) }}</span>
                                     @endif
                                 </div>
+
+                                @if (!empty($ancestor->bio))
+                                    <p class="mt-2.5 text-xs font-serif leading-relaxed text-ivory-200/65 line-clamp-2">
+                                        {{ \Illuminate\Support\Str::limit(strip_tags($ancestor->bio), 115) }}
+                                    </p>
+                                @endif
                             </div>
 
                             <div class="mt-5 pt-3 border-t border-emerald-500/15 flex items-center justify-between gap-2">
@@ -266,6 +304,56 @@
                 </div>
             @endif
         </div>
+
+        {{-- SEO Guide & Frequently Asked Questions --}}
+        <section class="mt-14 rounded-3xl border border-gold-500/20 bg-navy-900/50 p-6 sm:p-10">
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-amber-200">
+                How to Send Isal-e-Sawab Online for Deceased Parents &amp; Ancestors
+            </h2>
+            <p class="mt-3 font-serif text-sm sm:text-base leading-relaxed text-ivory-200/80">
+                <strong>Isal-e-Sawab (ایصالِ ثواب)</strong> is the Islamic practice of dedicating the spiritual reward of Quranic recitations, Durood Sharif, charity (Sadaqah Jariyah), and sincere supplication to departed loved ones. Through the Shajjra Islamic Memorials Directory, families around the world can search for their forebears, recite <strong>Surah Al-Fatiha</strong>, <strong>Durood Sharif</strong>, <strong>Surah Yaseen</strong>, or <strong>Dua-e-Maghfirat</strong>, and record their contribution toward a shared family prayer count.
+            </p>
+            <p class="mt-3 font-serif text-sm sm:text-base leading-relaxed text-ivory-200/80">
+                For a complete step-by-step method with Arabic text and Urdu translation, read our
+                <a href="{{ route('articles.show', 'isal-e-sawab-ka-tarika-fatiha-durood-dua-for-deceased') }}" class="text-amber-300 underline hover:text-amber-200">Isal-e-Sawab Ka Tarika Guide</a>,
+                count your daily dhikr using the
+                <a href="{{ route('tasbeeh.index') }}" class="text-amber-300 underline hover:text-amber-200">Online Digital Tasbeeh Counter</a>,
+                or trace your lineage in the
+                <a href="{{ url('/shajra-nasab') }}" class="text-amber-300 underline hover:text-amber-200">Shajra-e-Nasab Archive</a>.
+            </p>
+
+            <div class="mt-8 border-t border-gold-500/15 pt-6">
+                <h3 class="text-lg font-display font-bold text-emerald-200">
+                    Frequently Asked Questions
+                </h3>
+                <div class="mt-4 space-y-4">
+                    <div>
+                        <h4 class="text-sm sm:text-base font-semibold text-ivory-100">
+                            How do I send Isal-e-Sawab online for a deceased family member?
+                        </h4>
+                        <p class="mt-1 font-serif text-xs sm:text-sm leading-relaxed text-ivory-200/75">
+                            Select an ancestor's profile above, tap <em>Dedicate Recitation</em>, choose Surah Al-Fatiha, Durood Sharif, Surah Yaseen, or Dua-e-Maghfirat, complete your recitation using the built-in reader, and confirm to add it to the collective count.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="text-sm sm:text-base font-semibold text-ivory-100">
+                            What recitations are best for Fatiha and Isal-e-Sawab?
+                        </h4>
+                        <p class="mt-1 font-serif text-xs sm:text-sm leading-relaxed text-ivory-200/75">
+                            Commonly recited prayers include Surah Al-Fatiha, Durood Sharif, Surah Al-Ikhlas (three times), Surah Yaseen, and Dua-e-Maghfirat asking Allah for mercy and forgiveness for the departed soul.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="text-sm sm:text-base font-semibold text-ivory-100">
+                            Can I invite relatives to join collective prayers via WhatsApp?
+                        </h4>
+                        <p class="mt-1 font-serif text-xs sm:text-sm leading-relaxed text-ivory-200/75">
+                            Yes. Each memorial profile provides a WhatsApp invitation link and a downloadable memorial card so family members across cities and countries can participate together.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
     </div>
 </main>
